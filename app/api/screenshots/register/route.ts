@@ -1,15 +1,25 @@
-
 import { NextResponse } from "next/server";
+import { del } from "@vercel/blob";
 import { prisma } from "@/lib/prisma";
 import { getUser, unauthorized } from "@/lib/session";
 
 export const runtime = "nodejs";
 
+// The client uploads to Blob before registering, so if this is a duplicate
+// the newly uploaded copy is redundant and should not be left behind.
+async function discardBlob(url: string) {
+  try {
+    await del(url);
+  } catch (blobError) {
+    console.error("Failed to delete duplicate blob:", blobError);
+  }
+}
 
 export async function POST(request: Request) {
   try {
     const user = await getUser(request);
     if (!user) return unauthorized();
+
     const body = await request.json();
     const imageUrl = body?.imageUrl;
     const fileHash = body?.fileHash;
@@ -25,15 +35,20 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
     if (!new URL(imageUrl).pathname.startsWith(`/screenshots/${user.id}/`)) {
       return NextResponse.json({ error: "Invalid image URL." }, { status: 400 });
     }
 
+    // fileHash is only unique per user now, so look it up with the
+    // compound key (userId + fileHash).
     const existingScreenshot = await prisma.screenshot.findUnique({
-      where: { fileHash },
+      where: { userId_fileHash: { userId: user.id, fileHash } },
     });
 
     if (existingScreenshot) {
+      await discardBlob(imageUrl);
+
       return NextResponse.json(
         {
           error: "This screenshot already exists.",
@@ -44,15 +59,35 @@ export async function POST(request: Request) {
       );
     }
 
-    const screenshot = await prisma.screenshot.create({
-      data: {
-        imageUrl,
-        fileHash,
-        userID: user.id,
-      },
-    });
+    try {
+      const screenshot = await prisma.screenshot.create({
+        data: {
+          imageUrl,
+          fileHash,
+          userId: user.id,
+        },
+      });
 
-    return NextResponse.json(screenshot);
+      return NextResponse.json(screenshot);
+    } catch (createError) {
+      // Two uploads of the same file at once can both pass the check above;
+      // the database's unique constraint (P2002) catches the second one.
+      if (
+        typeof createError === "object" &&
+        createError !== null &&
+        "code" in createError &&
+        createError.code === "P2002"
+      ) {
+        await discardBlob(imageUrl);
+
+        return NextResponse.json(
+          { error: "This screenshot already exists.", duplicate: true },
+          { status: 409 }
+        );
+      }
+
+      throw createError;
+    }
   } catch (error) {
     console.error("Screenshot registration failed:", error);
 
