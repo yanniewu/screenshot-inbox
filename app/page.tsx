@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { upload } from "@vercel/blob/client";
 import NextImage from "next/image";
 import { authClient } from "@/lib/auth-client";
+import AuthScreen from "./components/AuthScreen";
 
 type Screenshot = {
   id: string;
@@ -367,21 +368,8 @@ export default function Home() {
     return <main className="dashboard"><div className="empty-state">Loading...</div></main>;
   }
 
-  if (!session) {
-    return (
-      <main className="dashboard">
-        <div className="empty-state">
-          <h1>Screenshot Inbox</h1>
-          <p>Sign in to save and search your screenshots.</p>
-          <button
-            className="upload-button"
-            onClick={() => authClient.signIn.social({ provider: "google" })}
-          >
-            Continue with Google
-          </button>
-        </div>
-      </main>
-    );
+    if (!session) {
+    return <AuthScreen />;
   }
 
   return (
