@@ -165,7 +165,7 @@ export default function AuthScreen() {
 
   return (
     <main className={styles.page}>
-            <aside className={styles.brandPanel}>
+                  <aside className={styles.brandPanel}>
         <div className={styles.brandInner}>
           <div className={styles.brandLogo}>
             <span className={styles.brandMark}>
@@ -182,8 +182,13 @@ export default function AuthScreen() {
               Save the things you want to remember. Find them again in seconds.
             </p>
 
+            <p className={styles.brandSubhead}>
+              Check out this demo account:
+              <br />Username: exampleuser@gmail.com
+              <br />Password: Examplepassword
+            </p>
           </div>
-
+          
         </div>
       </aside>
 

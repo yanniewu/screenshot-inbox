@@ -4,6 +4,9 @@
 
 [**Try Screenshot Inbox →**](https://screenshot-inbox-zeta.vercel.app/)
 
+Username: exampleruser@gmail.com
+Password: Examplepassword
+
 Screenshot Inbox is an AI-powered visual inbox that helps you save, organize, and rediscover screenshots. Upload images, let AI understand their contents, and find what you need later with natural-language semantic search.
 
 ## Features
