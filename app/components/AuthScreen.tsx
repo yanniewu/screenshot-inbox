@@ -165,33 +165,26 @@ export default function AuthScreen() {
 
   return (
     <main className={styles.page}>
-      <aside className={styles.brandPanel}>
-        <div className={styles.brandLogo}>
-          <span className={styles.brandMark}>
-            <InboxIcon />
-          </span>
-          <span className={styles.brandName}>Screenshot Inbox</span>
+            <aside className={styles.brandPanel}>
+        <div className={styles.brandInner}>
+          <div className={styles.brandLogo}>
+            <span className={styles.brandMark}>
+              <InboxIcon />
+            </span>
+            <span className={styles.brandName}>Screenshot Inbox</span>
+          </div>
+
+          <div className={styles.brandCopy}>
+            <h2 className={styles.brandHeadline}>
+              Every screenshot, organized and searchable.
+            </h2>
+            <p className={styles.brandSubhead}>
+              Save the things you want to remember. Find them again in seconds.
+            </p>
+
+          </div>
+
         </div>
-
-        <div className={styles.brandCopy}>
-          <h2 className={styles.brandHeadline}>
-            Every screenshot, organized and searchable.
-          </h2>
-          <p className={styles.brandSubhead}>
-            Save the things you want to remember. AI sorts them for you, so you
-            can find them again in seconds.
-          </p>
-
-          <ul className={styles.featureList}>
-            <li>Automatic categories, titles, and descriptions</li>
-            <li>Search by meaning, not just keywords</li>
-            <li>Private to your account</li>
-          </ul>
-        </div>
-
-        <p className={styles.brandFooter}>
-          Your screenshots stay yours. Only you can see them.
-        </p>
       </aside>
 
       <section className={styles.formPanel}>
@@ -227,11 +220,6 @@ export default function AuthScreen() {
           <h1 className={styles.title}>
             {isSignUp ? "Create your account" : "Welcome back"}
           </h1>
-          <p className={styles.subtitle}>
-            {isSignUp
-              ? "Start organizing your screenshots with AI."
-              : "Sign in to your Screenshot Inbox."}
-          </p>
 
           <button
             type="button"

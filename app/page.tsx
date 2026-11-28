@@ -5,6 +5,7 @@ import { upload } from "@vercel/blob/client";
 import NextImage from "next/image";
 import { authClient } from "@/lib/auth-client";
 import AuthScreen from "./components/AuthScreen";
+import AccountMenu from "./components/AccountMenu";
 
 type Screenshot = {
   id: string;

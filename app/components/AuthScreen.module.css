@@ -11,7 +11,20 @@
 
 .brandPanel {
   position: relative;
-  overflow: hidden;
+
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.2), transparent 42%),
+    radial-gradient(circle at 90% 95%, rgba(255, 255, 255, 0.12), transparent 40%),
+    linear-gradient(145deg, #5364f7, #3a45c4);
+}
+
+/* Fixed to the viewport height, so the form's height can't move it. */
+.brandInner {
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
 
   display: flex;
   flex-direction: column;
@@ -19,12 +32,6 @@
   gap: 40px;
 
   padding: 48px 56px;
-
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.2), transparent 42%),
-    radial-gradient(circle at 90% 95%, rgba(255, 255, 255, 0.12), transparent 40%),
-    linear-gradient(145deg, #5364f7, #3a45c4);
 }
 
 .brandLogo {
@@ -126,10 +133,10 @@
 
 .formPanel {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 
-  padding: 40px 20px;
+  padding: 8vh 20px 40px;
 
   background:
     radial-gradient(circle at top right, rgba(91, 105, 245, 0.05), transparent 35%),
