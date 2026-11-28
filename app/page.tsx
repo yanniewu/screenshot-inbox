@@ -369,7 +369,7 @@ export default function Home() {
     return <main className="dashboard"><div className="empty-state">Loading...</div></main>;
   }
 
-    if (!session) {
+  if (!session) {
     return <AuthScreen />;
   }
 
@@ -380,29 +380,43 @@ export default function Home() {
         {/* Top header */}
         <header className="dashboard-header">
 
-          <div className="search-wrapper">
-            <span className="search-icon">
-              🔍
-            </span>
-
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(event) => {
-                setSearchQuery(event.target.value);
-
-                if (!event.target.value.trim()) {
-                  setSearchResults(null);
-                }
+          <div className="header-left">
+            <AccountMenu
+              name={session.user.name}
+              email={session.user.email}
+              onSignOut={async () => {
+                await authClient.signOut();
+                setScreenshots([]);
+                setSearchResults(null);
+                setSearchQuery("");
+                setSelectedCategory("all");
               }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  handleSemanticSearch();
-                }
-              }}
-              placeholder='Search your screenshots... (e.g. "places to visit", "restaurants in NYC")'
-              className="search-input"
             />
+
+            <div className="search-wrapper">
+              <span className="search-icon">
+                🔍
+              </span>
+
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(event) => {
+                  setSearchQuery(event.target.value);
+
+                  if (!event.target.value.trim()) {
+                    setSearchResults(null);
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    handleSemanticSearch();
+                  }
+                }}
+                placeholder='Search your screenshots... (e.g. "places to visit", "restaurants in NYC")'
+                className="search-input"
+              />
+            </div>
           </div>
 
           <label
@@ -421,17 +435,6 @@ export default function Home() {
               className="hidden"
             />
           </label>
-
-          <button
-            className="delete-cancel-button"
-            onClick={async () => {
-              await authClient.signOut();
-              setScreenshots([]);
-              setSearchResults(null);
-            }}
-          >
-            Sign out
-          </button>
         </header>
 
         {/* Page heading */}

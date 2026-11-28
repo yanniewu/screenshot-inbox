@@ -1,7 +1,10 @@
 .container {
-  position: relative;
   flex-shrink: 0;
 }
+
+/* ----------------------------- */
+/* Three-line button             */
+/* ----------------------------- */
 
 .trigger {
   width: 52px;
@@ -26,22 +29,13 @@
   transition:
     border-color 0.2s ease,
     background 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+    color 0.2s ease;
 }
 
 .trigger:hover {
   border-color: #cfd5e5;
   background: #f8f9fd;
-}
-
-.triggerOpen {
-  border-color: #aeb7ff;
   color: #4f5ff5;
-
-  box-shadow:
-    0 0 0 4px rgba(79, 95, 245, 0.08),
-    0 4px 14px rgba(30, 40, 80, 0.04);
 }
 
 .trigger:focus-visible {
@@ -49,32 +43,181 @@
   outline-offset: 2px;
 }
 
-.menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 30;
+/* ----------------------------- */
+/* Overlay                       */
+/* ----------------------------- */
 
-  width: 260px;
-  max-width: calc(100vw - 32px);
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
 
-  padding: 6px;
+  background: rgba(13, 19, 38, 0.45);
+  backdrop-filter: blur(3px);
 
-  border: 1px solid #e6e9f2;
-  border-radius: 14px;
+  opacity: 0;
+  visibility: hidden;
 
-  background: #ffffff;
-
-  box-shadow:
-    0 2px 6px rgba(24, 34, 68, 0.04),
-    0 16px 40px rgba(24, 34, 68, 0.12);
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
 }
 
-.account {
-  padding: 10px 12px 12px;
-  margin-bottom: 6px;
+.overlayOpen {
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0s;
+}
+
+/* ----------------------------- */
+/* Side drawer                   */
+/* ----------------------------- */
+
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 61;
+
+  width: 300px;
+  max-width: 85vw;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+  border-right: 1px solid #e6e9f2;
+
+  box-shadow: 8px 0 40px rgba(24, 34, 68, 0.18);
+
+  transform: translateX(-100%);
+  visibility: hidden;
+
+  transition:
+    transform 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+
+.drawerOpen {
+  transform: translateX(0);
+  visibility: visible;
+
+  transition:
+    transform 0.25s ease,
+    visibility 0s;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 20px 18px 20px 22px;
 
   border-bottom: 1px solid #eef0f6;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brandMark {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #5364f7, #4b5bea);
+}
+
+.brandName {
+  color: #111936;
+  font-size: 15px;
+  font-weight: 650;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.closeButton {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: #f3f4f6;
+  color: #111827;
+
+  font-size: 22px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: #e5e7eb;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid #4f5ff5;
+  outline-offset: 2px;
+}
+
+/* ----------------------------- */
+/* Account block                 */
+/* ----------------------------- */
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 20px 22px;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+
+  background: #eef0ff;
+  color: #4f5ff5;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.accountText {
+  min-width: 0;
 }
 
 .accountName {
@@ -100,24 +243,36 @@
   white-space: nowrap;
 }
 
-.item {
+/* ----------------------------- */
+/* Footer (sign out)             */
+/* ----------------------------- */
+
+.drawerFooter {
+  margin-top: auto;
+
+  padding: 16px 18px 22px;
+
+  border-top: 1px solid #eef0f6;
+}
+
+.signOutButton {
   width: 100%;
 
   display: flex;
   align-items: center;
   gap: 10px;
 
-  padding: 10px 12px;
+  padding: 12px 14px;
 
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
 
   background: transparent;
   color: #3d4969;
 
   font: inherit;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   text-align: left;
 
   cursor: pointer;
@@ -127,14 +282,21 @@
     color 0.15s ease;
 }
 
-.item:hover:not(:disabled),
-.item:focus-visible {
-  background: #f4f6fb;
+.signOutButton:hover:not(:disabled),
+.signOutButton:focus-visible {
+  background: #fff1f2;
   color: #dc2626;
   outline: none;
 }
 
-.item:disabled {
+.signOutButton:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .drawer {
+    transition: none;
+  }
 }

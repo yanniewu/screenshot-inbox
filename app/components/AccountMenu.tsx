@@ -12,22 +12,25 @@ type AccountMenuProps = {
 export default function AccountMenu({ name, email, onSignOut }: AccountMenuProps) {
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuId = useId();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const drawerId = useId();
 
-  // Close on outside click or Escape while the menu is open.
+  const initial = (name || email || "?").trim().charAt(0).toUpperCase();
+
+  function closeDrawer() {
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+
+  // While the drawer is open: lock page scroll, focus the close button,
+  // and close on Escape.
   useEffect(() => {
     if (!open) return;
 
-    function handlePointerDown(event: PointerEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(event.target as Node)
-      ) {
-        setOpen(false);
-      }
-    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -36,11 +39,10 @@ export default function AccountMenu({ name, email, onSignOut }: AccountMenuProps
       }
     }
 
-    document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
+      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open]);
@@ -61,16 +63,16 @@ export default function AccountMenu({ name, email, onSignOut }: AccountMenuProps
   }
 
   return (
-    <div className={styles.container} ref={containerRef}>
+    <div className={styles.container}>
       <button
         ref={triggerRef}
         type="button"
-        className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
+        className={styles.trigger}
         aria-label="Open menu"
-        aria-haspopup="menu"
+        aria-haspopup="dialog"
         aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        onClick={() => setOpen((current) => !current)}
+        aria-controls={drawerId}
+        onClick={() => setOpen(true)}
       >
         <svg
           width="20"
@@ -88,19 +90,68 @@ export default function AccountMenu({ name, email, onSignOut }: AccountMenuProps
         </svg>
       </button>
 
-      {open && (
-        <div id={menuId} role="menu" className={styles.menu}>
-          {(name || email) && (
-            <div className={styles.account}>
+      <div
+        className={`${styles.overlay} ${open ? styles.overlayOpen : ""}`}
+        onClick={closeDrawer}
+        aria-hidden="true"
+      />
+
+      <div
+        id={drawerId}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!open}
+        className={`${styles.drawer} ${open ? styles.drawerOpen : ""}`}
+      >
+        <div className={styles.drawerHeader}>
+          <div className={styles.brand}>
+            <span className={styles.brandMark}>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+                <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+              </svg>
+            </span>
+            <span className={styles.brandName}>Screenshot Inbox</span>
+          </div>
+
+          <button
+            ref={closeRef}
+            type="button"
+            className={styles.closeButton}
+            aria-label="Close menu"
+            onClick={closeDrawer}
+          >
+            ×
+          </button>
+        </div>
+
+        {(name || email) && (
+          <div className={styles.account}>
+            <span className={styles.avatar} aria-hidden="true">
+              {initial}
+            </span>
+            <div className={styles.accountText}>
               {name && <p className={styles.accountName}>{name}</p>}
               {email && <p className={styles.accountEmail}>{email}</p>}
             </div>
-          )}
+          </div>
+        )}
 
+        <div className={styles.drawerFooter}>
           <button
             type="button"
-            role="menuitem"
-            className={styles.item}
+            className={styles.signOutButton}
             onClick={handleSignOut}
             disabled={signingOut}
           >
@@ -122,7 +173,7 @@ export default function AccountMenu({ name, email, onSignOut }: AccountMenuProps
             {signingOut ? "Signing out..." : "Sign out"}
           </button>
         </div>
-      )}
+      </div>
     </div>
   );
 }
