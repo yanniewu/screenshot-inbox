@@ -33,6 +33,14 @@ function descriptionFor(screenshot: Screenshot) {
   return "AI analysis in progress...";
 }
 
+
+function isInProgress(screenshot: Screenshot) {
+  return (
+    screenshot.processingStatus === "pending" ||
+    screenshot.processingStatus === "processing"
+  );
+}
+
 export default function Home() {
   const [screenshots, setScreenshots] = useState<Screenshot[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -46,6 +54,9 @@ export default function Home() {
   const [deleteScreenshotId, setDeleteScreenshotId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
+    // IDs of the photos in the current upload batch. They're held back
+  // until the whole batch has finished uploading and analyzing.
+  const [batchIds, setBatchIds] = useState<string[]>([]);
 
   const { data: session, isPending } = authClient.useSession();
   const userId = session?.user.id;
@@ -63,21 +74,30 @@ export default function Home() {
     "other",
   ];
 
+    // Photos from the current batch stay hidden until the whole batch is done.
+  const batchRows = screenshots.filter((screenshot) =>
+    batchIds.includes(screenshot.id)
+  );
+  const batchHolding = uploading || batchRows.some(isInProgress);
+  const batchReady = batchRows.filter(
+    (screenshot) => !isInProgress(screenshot)
+  ).length;
+
   const filteredScreenshots = (
     searchResults ?? screenshots
   ).filter((screenshot) => {
+    if (isInProgress(screenshot)) return false;
+    if (batchHolding && batchIds.includes(screenshot.id)) return false;
+
     return (
       selectedCategory === "all" ||
       screenshot.category === selectedCategory
     );
   });
 
-  // True while any screenshot is still waiting on background analysis.
-  const hasInProgress = screenshots.some(
-    (screenshot) =>
-      screenshot.processingStatus === "pending" ||
-      screenshot.processingStatus === "processing"
-  );
+  // Screenshots still waiting on background analysis (drives polling).
+  const inProgressCount = screenshots.filter(isInProgress).length;
+  const hasInProgress = inProgressCount > 0;
 
   async function loadScreenshots() {
     try {
@@ -163,6 +183,7 @@ export default function Home() {
     setTotalPhotos(files.length);
     setUploading(true);
     setFailedUploads([]);
+    setBatchIds([]);
 
     const failures: string[] = [];
 
@@ -214,6 +235,11 @@ export default function Home() {
             }
 
             throw new Error(reason);
+          }
+                    const saved = await registerResponse.json();
+
+          if (typeof saved?.id === "string") {
+            setBatchIds((current) => [...current, saved.id]);
           }
         } catch (error) {
           console.error(`Failed to upload ${file.name}:`, error);
@@ -510,12 +536,16 @@ export default function Home() {
 
       </div>
 
-      {/* Upload status */}
-      {uploading && (
+            {/* Upload status */}
+      {uploading ? (
         <div className="upload-status">
           Uploading {processingIndex} of {totalPhotos} screenshots...
         </div>
-      )}
+      ) : batchHolding && batchIds.length > 0 ? (
+        <div className="upload-status">
+          Processing {batchReady} of {batchIds.length} screenshots...
+        </div>
+      ) : null}
 
 
       {/* Upload failures popup */}
