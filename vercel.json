@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "app/api/queues/analyze-screenshot/route.ts": {
+      "experimentalTriggers": [
+        { "type": "queue/v2beta", "topic": "screenshot-analysis" }
+      ]
+    }
+  }
+}

@@ -19,6 +19,20 @@ type Screenshot = {
   processingStatus: string;
 };
 
+function titleFor(screenshot: Screenshot) {
+  if (screenshot.title) return screenshot.title;
+  if (screenshot.processingStatus === "failed") return "Untitled screenshot";
+  return "Analyzing...";
+}
+
+function descriptionFor(screenshot: Screenshot) {
+  if (screenshot.description) return screenshot.description;
+  if (screenshot.processingStatus === "failed") {
+    return "Analysis failed. Delete this screenshot and upload it again.";
+  }
+  return "AI analysis in progress...";
+}
+
 export default function Home() {
   const [screenshots, setScreenshots] = useState<Screenshot[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -57,6 +71,13 @@ export default function Home() {
       screenshot.category === selectedCategory
     );
   });
+
+  // True while any screenshot is still waiting on background analysis.
+  const hasInProgress = screenshots.some(
+    (screenshot) =>
+      screenshot.processingStatus === "pending" ||
+      screenshot.processingStatus === "processing"
+  );
 
   async function loadScreenshots() {
     try {
@@ -101,56 +122,36 @@ export default function Home() {
   }, [userId, isPending]);
 
 
-  async function resizeImage(file: File): Promise<Blob> {
-    const image = new Image();
+  // Analysis runs in the background, so poll while anything is in progress.
+  // Stops on its own once everything is complete or failed, and gives up
+  // after 10 minutes in case a row is stuck.
+  useEffect(() => {
+    if (!userId || !hasInProgress) return;
 
-    const objectUrl = URL.createObjectURL(file);
+    const startedAt = Date.now();
+    let cancelled = false;
 
-    image.src = objectUrl;
+    const timer = setInterval(async () => {
+      if (Date.now() - startedAt > 10 * 60 * 1000) {
+        clearInterval(timer);
+        return;
+      }
 
-    await new Promise<void>((resolve, reject) => {
-      image.onload = () => resolve();
-      image.onerror = reject;
-    });
+      try {
+        const response = await fetch("/api/screenshots");
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!cancelled) setScreenshots(data);
+      } catch (error) {
+        console.error(error);
+      }
+    }, 4000);
 
-    const maxWidth = 1600;
-    const scale = Math.min(1, maxWidth / image.width);
-
-    const canvas = document.createElement("canvas");
-
-    canvas.width = image.width * scale;
-    canvas.height = image.height * scale;
-
-    const context = canvas.getContext("2d");
-
-    if (!context) {
-      throw new Error("Could not create canvas");
-    }
-
-    context.drawImage(
-      image,
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
-
-    URL.revokeObjectURL(objectUrl);
-
-    return new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(
-        (blob) => {
-          if (blob) {
-            resolve(blob);
-          } else {
-            reject(new Error("Could not resize image"));
-          }
-        },
-        "image/jpeg",
-        0.8
-      );
-    });
-  }
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [userId, hasInProgress]);
 
 
   async function handleFileChange(
@@ -168,19 +169,10 @@ export default function Home() {
     try {
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        let previewUrl: string | null = null;
-        let savedScreenshotId: string | null = null;
 
         setProcessingIndex(i + 1);
 
         try {
-          previewUrl = URL.createObjectURL(file);
-
-          // Resize the image for AI analysis.
-          const resizedImage = await resizeImage(file);
-
-
-          // Upload the original image directly to Vercel Blob.
           const fileBuffer = await file.arrayBuffer();
           const hashBuffer = await crypto.subtle.digest(
             "SHA-256",
@@ -191,14 +183,16 @@ export default function Home() {
             .map((byte) => byte.toString(16).padStart(2, "0"))
             .join("");
 
+          // Upload the original image directly to Vercel Blob.
           const blob = await upload(
             `screenshots/${userId}/${file.name}`,
             file,
             { access: "public", handleUploadUrl: "/api/blob-upload", contentType: file.type }
           );
 
-          // Register the uploaded image in the database.
-          const uploadResponse = await fetch("/api/screenshots/register", {
+          // Register the image. The server saves the row and queues the
+          // AI analysis, which then runs in the background.
+          const registerResponse = await fetch("/api/screenshots/register", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -209,11 +203,11 @@ export default function Home() {
             }),
           });
 
-          if (!uploadResponse.ok) {
-            let reason = `Registration failed (HTTP ${uploadResponse.status})`;
+          if (!registerResponse.ok) {
+            let reason = `Registration failed (HTTP ${registerResponse.status})`;
 
             try {
-              const data = await uploadResponse.json();
+              const data = await registerResponse.json();
               reason = data.error || reason;
             } catch {
               // Use the HTTP status if no JSON response is available.
@@ -221,71 +215,14 @@ export default function Home() {
 
             throw new Error(reason);
           }
-
-          const savedScreenshot = await uploadResponse.json();
-          savedScreenshotId = savedScreenshot.id;
-
-          // Analyze the uploaded screenshot with AI.
-          const aiFormData = new FormData();
-          aiFormData.append("file", resizedImage, "screenshot.jpg");
-          aiFormData.append("screenshotId", savedScreenshot.id);
-
-          const aiResponse = await fetch("/api/ai", {
-            method: "POST",
-            body: aiFormData,
-          });
-
-          if (!aiResponse.ok) {
-            let reason = `AI analysis failed (HTTP ${aiResponse.status})`;
-
-            try {
-              const data = await aiResponse.json();
-              reason = data.error || reason;
-            } catch {
-              // Use the HTTP status if no JSON response is available.
-            }
-
-            throw new Error(reason);
-          }
-
-          await aiResponse.json();
         } catch (error) {
-          console.error(`Failed to process ${file.name}:`, error);
+          console.error(`Failed to upload ${file.name}:`, error);
 
-          let reason =
+          const reason =
             error instanceof Error ? error.message : "Unknown error";
 
-          // If the screenshot was saved but later processing failed,
-          // delete the screenshot from the database and disk.
-          if (savedScreenshotId) {
-            try {
-              const deleteResponse = await fetch("/api/screenshots", {
-                method: "DELETE",
-                headers: {
-                  "Content-Type": "application/json",
-                },
-                body: JSON.stringify({ id: savedScreenshotId }),
-              });
-
-              if (!deleteResponse.ok) {
-                reason += " (Automatic cleanup failed; screenshot may remain.)";
-              }
-            } catch (deleteError) {
-              console.error(
-                `Could not clean up ${file.name}:`,
-                deleteError
-              );
-              reason += " (Automatic cleanup failed; screenshot may remain.)";
-            }
-          }
-
           failures.push(`${file.name} — ${reason}`);
-        } finally {
-          if (previewUrl) {
-            URL.revokeObjectURL(previewUrl);
-          }
         }
-
       }
     } finally {
       setUploading(false);
@@ -294,7 +231,8 @@ export default function Home() {
       // Save the complete failure list for the popup.
       setFailedUploads(failures);
 
-      // Refresh the inbox after the entire batch.
+      // Refresh the inbox after the entire batch. Polling takes over from
+      // here while the background analysis finishes.
       await loadScreenshots();
     }
   }
@@ -519,12 +457,11 @@ export default function Home() {
                   <div className="screenshot-content">
 
                     <h3 className="screenshot-title">
-                      {screenshot.title ?? "Untitled screenshot"}
+                      {titleFor(screenshot)}
                     </h3>
 
                     <p className="screenshot-description">
-                      {screenshot.description ??
-                        "AI analysis pending..."}
+                      {descriptionFor(screenshot)}
                     </p>
 
                     <div className="screenshot-footer">
@@ -713,12 +650,11 @@ export default function Home() {
             <aside className="preview-details">
 
               <h2 id="preview-title" className="preview-title">
-                {selectedScreenshot.title ?? "Untitled screenshot"}
+                {titleFor(selectedScreenshot)}
               </h2>
 
               <p className="preview-description">
-                {selectedScreenshot.description ??
-                  "AI analysis pending..."}
+                {descriptionFor(selectedScreenshot)}
               </p>
 
               {selectedScreenshot.intent && (

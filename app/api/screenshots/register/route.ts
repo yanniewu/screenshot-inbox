@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { del } from "@vercel/blob";
+import { send } from "@vercel/queue";
 import { prisma } from "@/lib/prisma";
 import { getUser, unauthorized } from "@/lib/session";
 
@@ -40,8 +41,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid image URL." }, { status: 400 });
     }
 
-    // fileHash is only unique per user now, so look it up with the
-    // compound key (userId + fileHash).
     const existingScreenshot = await prisma.screenshot.findUnique({
       where: { userId_fileHash: { userId: user.id, fileHash } },
     });
@@ -59,16 +58,16 @@ export async function POST(request: Request) {
       );
     }
 
+    let screenshot;
+
     try {
-      const screenshot = await prisma.screenshot.create({
+      screenshot = await prisma.screenshot.create({
         data: {
           imageUrl,
           fileHash,
           userId: user.id,
         },
       });
-
-      return NextResponse.json(screenshot);
     } catch (createError) {
       // Two uploads of the same file at once can both pass the check above;
       // the database's unique constraint (P2002) catches the second one.
@@ -88,6 +87,27 @@ export async function POST(request: Request) {
 
       throw createError;
     }
+
+    // Hand the AI work to the background worker. From here on, nothing
+    // depends on the browser staying open.
+    try {
+      await send(
+        "screenshot-analysis", // must match the topic in vercel.json
+        { screenshotId: screenshot.id },
+        { idempotencyKey: `analyze-${screenshot.id}` }
+      );
+    } catch (queueError) {
+      console.error("Failed to enqueue analysis:", queueError);
+
+      const failed = await prisma.screenshot.update({
+        where: { id: screenshot.id },
+        data: { processingStatus: "failed" },
+      });
+
+      return NextResponse.json(failed);
+    }
+
+    return NextResponse.json(screenshot);
   } catch (error) {
     console.error("Screenshot registration failed:", error);
 
