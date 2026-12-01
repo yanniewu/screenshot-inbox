@@ -1,5 +1,8 @@
 export const MIN_PASSWORD_LENGTH = 10;
 
+// ASCII punctuation: ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~
+const PUNCTUATION = /[!-\/:-@\[-`{-~]/;
+
 export const passwordRules = [
   {
     id: "length",
@@ -16,6 +19,11 @@ export const passwordRules = [
     label: "One uppercase letter",
     test: (password: string) => password !== password.toLowerCase(),
   },
+  {
+    id: "punctuation",
+    label: "One punctuation mark (for example ! ? . , @ #)",
+    test: (password: string) => PUNCTUATION.test(password),
+  },
 ];
 
 // Returns an error message, or null if the password is valid.
@@ -28,6 +36,9 @@ export function getPasswordError(password: string): string | null {
   }
   if (password === password.toLowerCase()) {
     return "Password must contain at least one uppercase letter.";
+  }
+  if (!PUNCTUATION.test(password)) {
+    return "Password must contain at least one punctuation mark (for example ! ? . , @ #).";
   }
   return null;
 }
