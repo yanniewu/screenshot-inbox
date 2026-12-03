@@ -150,40 +150,16 @@ Better Auth adds `User`, `Session`, `Account`, and `Verification` tables. Prisma
 
 ## Roadmap
 
-### User Accounts
-
-Provide authentication so that screenshots belong to individual users.
-
-### Smarter Screenshot Understanding
-
-Extract structured details such as:
-
-- Restaurant and business names
-- Addresses and locations
-- Product names, brands, and prices
-- Dates and event details
-- URLs and other useful references
-
-### Better Duplicate Detection
-
-Add perceptual hashing to identify visually identical or near-identical screenshots even when their file contents differ.
-
-### Improved Search
-
-Combine semantic search with keyword matching, metadata filters, structured entities, and recency-based ranking.
-
-### More Organization Tools
-
-Add favorites, trash, collections, and additional ways to organize saved screenshots.
-
-### Agentic Workflows
-
-Explore workflows that turn screenshots into useful actions, such as:
-
-- Finding restaurants and places on a map
-- Organizing travel ideas into itineraries
-- Grouping saved products into shopping lists
-- Identifying upcoming events
-- Generating personalized recommendation lists
+- [x] User accounts
+- [x] Asynchronous screenshot processing
+- [ ] Smarter screenshot understanding
+- [ ] Better duplicate detection
+- [ ] Improved search
+- [ ] More organization tools
+- [ ] Agentic workflows
+  - [ ] Finding restaurants and places on a map
+  - [ ] Organizing travel ideas into itineraries
+  - [ ] Grouping saved products into shopping lists
+  - [ ] Identifying upcoming events
 
 ---
