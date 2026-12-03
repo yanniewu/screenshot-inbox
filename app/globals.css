@@ -653,11 +653,6 @@ body {
   font-weight: 700;
 }
 
-/* Explanatory text */
-.upload-failures-message {
-  margin: 8px 0 16px;
-}
-
 /* List of failed files */
 .upload-failures-list {
   padding-left: 20px;

@@ -6,7 +6,6 @@ const ai = new GoogleGenAI({
 
 const VALID_CATEGORIES = [
   "food",
-  "product",
   "shopping",
   "travel",
   "activity",
@@ -22,7 +21,7 @@ const VALID_INTENTS = ["try", "buy", "do", "visit", "watch", "read"] as const;
 const SUPPORTED_MIME_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
 // Retrying will never help (bad input, bad credentials, missing image).
-export class PermanentError extends Error {}
+export class PermanentError extends Error { }
 
 export type Analysis = {
   category: string;
@@ -93,19 +92,37 @@ export async function analyzeScreenshot(
         },
         {
           text: `
-            Analyze this screenshot for a personal screenshot organizer.
+            You organize a person's saved screenshots so they can find them later.
+            Decide what the screenshot is about and what the person most likely wants to do with it.
 
-            Determine:
-            - category: what type of thing this screenshot is about
-            - intent: what the person likely wants to do with it
-            - title: the main thing the person would want to remember
-            - description: a short description of why this screenshot might be useful
+            First, in contentSummary, describe in one or two sentences what the screenshot shows: the app or website it came from, if recognizable, and the main subject.
 
-            Category must be one of:
-            food, product, shopping, travel, activity, event, article, entertainment, other
+            CATEGORY is what the screenshot is about. Choose exactly one:
+            - food: restaurants, cafes, bars, recipes, dishes, menus
+            - shopping: anything to buy or consider buying: products, gear, gadgets, and clothing, whether it is a review or recommendation, a store or marketplace listing with a price, a cart, an order, a sale, or a coupon
+            - travel: destinations, hotels, flights, itineraries, trip planning, sightseeing spots
+            - activity: something to do on your own schedule: hikes, workouts, classes, hobbies, DIY projects, local things to do
+            - event: something that happens at a specific date and time: concerts, shows, festivals, meetups, ticketed events
+            - article: text meant to be read: news, blog posts, essays, threads, documentation
+            - entertainment: movies, TV, music, games, videos, podcasts, memes
+            - other: anything that fits none of the above (conversations, settings, receipts, personal information)
 
-            Intent must be one of:
-            try, buy, do, visit, watch, read
+            INTENT is what the person most likely wants to do next. Choose exactly one:
+            - visit: go to a place
+            - buy: purchase something
+            - try: sample or experience something, such as a dish to cook or eat, a product or app to test, or music to listen to
+            - do: take part in an activity, event, or task
+            - watch: watch a video, show, or film
+            - read: read an article or text
+
+            Rules:
+            - Choose the category by the main subject, not by the app the screenshot came from.
+            - Choose the intent by the person's likely next action, not by the category. A restaurant is usually "visit"; a recipe is usually "try".
+            - If the screenshot shows a price and a clear way to purchase the item, the category is "shopping" and the intent is "buy".
+            - Use "other" only when no other category plausibly fits.
+
+            TITLE is the most specific thing worth remembering, in under 8 words: a place, dish, product, event, or headline. Use names that appear in the screenshot instead of a generic label.
+            DESCRIPTION is one or two sentences saying what it is and why it might be worth coming back to. Include concrete details that appear in the screenshot, such as names, locations, prices, dates, or times.
           `,
         },
       ],

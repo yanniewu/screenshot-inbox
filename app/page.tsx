@@ -64,7 +64,6 @@ export default function Home() {
   const categories = [
     "all",
     "food",
-    "product",
     "shopping",
     "travel",
     "activity",
@@ -405,9 +404,6 @@ export default function Home() {
         <section className="page-heading">
           <h1>Your Screenshot Inbox</h1>
 
-          <p>
-            AI-powered organization and search for your screenshots.
-          </p>
         </section>
 
         {/* Filters */}
@@ -569,10 +565,6 @@ export default function Home() {
               {failedUploads.length === 1 ? "" : "s"} failed
             </h2>
 
-            <p className="upload-failures-message">
-              Try reuploading the failed file
-              {failedUploads.length === 1 ? "" : "s"}.
-            </p>
 
             <ul className="upload-failures-list">
               {failedUploads.map((failure, index) => (
