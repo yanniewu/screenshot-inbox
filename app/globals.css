@@ -91,7 +91,9 @@ input {
   margin: 0 auto;
   padding: 24px 32px 64px;
 
-  animation: enter 400ms var(--ease) both;
+  /* "backwards", not "both": a finished transform would turn this box into
+     the containing block for the fixed-position account drawer inside it. */
+  animation: enter 400ms var(--ease) backwards;
 }
 
 @keyframes enter {

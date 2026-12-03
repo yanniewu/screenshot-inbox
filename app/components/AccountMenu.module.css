@@ -90,9 +90,6 @@
   display: flex;
   flex-direction: column;
 
-  overflow-y: auto;
-  overflow-x: hidden;
-
   background: #ffffff;
   border-right: 1px solid rgba(23, 23, 23, 0.08);
 
@@ -124,7 +121,6 @@
   padding: 20px 16px 20px 24px;
 
   border-bottom: 1px solid rgba(23, 23, 23, 0.08);
-  flex-shrink: 0;
 }
 
 .brand {
@@ -207,7 +203,6 @@
   gap: 12px;
 
   padding: 24px;
-  flex-shrink: 0;
 }
 
 .avatar {
@@ -265,17 +260,10 @@
 
 .drawerFooter {
   margin-top: auto;
+
   padding: 16px;
 
-  flex-shrink: 0;
-  display: block;
-  width: 100%;
-
   border-top: 1px solid rgba(23, 23, 23, 0.08);
-
-  background: #ffffff;
-  position: relative;
-  z-index: 2;
 }
 
 .signOutButton {
