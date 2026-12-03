@@ -19,10 +19,50 @@ type Screenshot = {
   processingStatus: string;
 };
 
+// Line icons: one set, 16px, 1.5 stroke, colored by their text role.
+function SearchIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  );
+}
+
+function UploadIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 16V4" />
+      <path d="m6 10 6-6 6 6" />
+      <path d="M4 20h16" />
+    </svg>
+  );
+}
+
 function titleFor(screenshot: Screenshot) {
   if (screenshot.title) return screenshot.title;
   if (screenshot.processingStatus === "failed") return "Untitled screenshot";
-  return "Analyzing...";
+  return "Analyzing…";
 }
 
 function descriptionFor(screenshot: Screenshot) {
@@ -30,7 +70,7 @@ function descriptionFor(screenshot: Screenshot) {
   if (screenshot.processingStatus === "failed") {
     return "Analysis failed. Delete this screenshot and upload it again.";
   }
-  return "AI analysis in progress...";
+  return "AI analysis in progress…";
 }
 
 
@@ -329,7 +369,13 @@ export default function Home() {
   }
 
   if (isPending) {
-    return <main className="dashboard"><div className="empty-state">Loading...</div></main>;
+    return (
+      <main className="dashboard">
+        <div className="dashboard-container">
+          <div className="empty-state">Loading…</div>
+        </div>
+      </main>
+    );
   }
 
   if (!session) {
@@ -358,7 +404,7 @@ export default function Home() {
 
             <div className="search-wrapper">
               <span className="search-icon">
-                🔍
+                <SearchIcon />
               </span>
 
               <input
@@ -376,7 +422,7 @@ export default function Home() {
                     handleSemanticSearch();
                   }
                 }}
-                placeholder='Search your screenshots... (e.g. "places to visit", "restaurants in NYC")'
+                placeholder='Search screenshots, like "restaurants in NYC"'
                 className="search-input"
               />
             </div>
@@ -386,8 +432,8 @@ export default function Home() {
             className={`upload-button ${uploading ? "opacity-60 cursor-not-allowed" : ""
               }`}
           >
-            <span>↑</span>
-            {uploading ? "Uploading..." : "Upload Screenshots"}
+            <UploadIcon />
+            {uploading ? "Uploading…" : "Upload screenshots"}
 
             <input
               type="file"
@@ -402,8 +448,13 @@ export default function Home() {
 
         {/* Page heading */}
         <section className="page-heading">
-          <h1>Your Screenshot Inbox</h1>
+          <h1>Screenshot Inbox</h1>
 
+          <p className="results-amount">
+            {isLoading
+              ? "Loading…"
+              : `${filteredScreenshots.length} ${filteredScreenshots.length === 1 ? "result" : "results"}`}
+          </p>
         </section>
 
         {/* Filters */}
@@ -427,16 +478,11 @@ export default function Home() {
 
         </div>
 
-        <p className="results-amount">
-          {isLoading
-            ? "Loading..."
-            : `${filteredScreenshots.length} ${filteredScreenshots.length === 1 ? "result" : "results"}`}
-        </p>
         {/* Screenshots */}
         <section>
 
           {isLoading ? (
-            <div className="empty-state">Loading your screenshots...</div>
+            <div className="empty-state">Loading your screenshots…</div>
           ) : filteredScreenshots.length === 0 ? (
             <div className="empty-state">
               {searchQuery || selectedCategory !== "all"
@@ -535,11 +581,11 @@ export default function Home() {
             {/* Upload status */}
       {uploading ? (
         <div className="upload-status">
-          Uploading {processingIndex} of {totalPhotos} screenshots...
+          Uploading {processingIndex} of {totalPhotos} screenshots…
         </div>
       ) : batchHolding && batchIds.length > 0 ? (
         <div className="upload-status">
-          Processing {batchReady} of {batchIds.length} screenshots...
+          Processing {batchReady} of {batchIds.length} screenshots…
         </div>
       ) : null}
 
