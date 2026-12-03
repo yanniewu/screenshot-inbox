@@ -1,8 +1,14 @@
+/*
+  Same system as globals.css: one neutral ramp, three text roles,
+  one accent. The brand panel is solid graphite, with no gradients
+  or glows, so the form is the brightest thing on the page.
+*/
+
 .page {
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  background: #f8faff;
+  background: #fafafa;
 }
 
 /* ----------------------------- */
@@ -12,11 +18,8 @@
 .brandPanel {
   position: relative;
 
-  color: #ffffff;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.2), transparent 42%),
-    radial-gradient(circle at 90% 95%, rgba(255, 255, 255, 0.12), transparent 40%),
-    linear-gradient(145deg, #5364f7, #3a45c4);
+  color: #ededed;
+  background: #141415;
 }
 
 /* Fixed to the viewport height, so the form's height can't move it. */
@@ -41,22 +44,22 @@
 }
 
 .brandMark {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: #ededed;
+  color: #141415;
 }
 
 .brandName {
   font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.2px;
+  line-height: 24px;
+  font-weight: 500;
 }
 
 .brandCopy {
@@ -66,65 +69,94 @@
 .brandHeadline {
   margin: 0;
 
-  font-size: 38px;
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -1px;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+
+  color: #ededed;
 }
 
 .brandSubhead {
-  margin: 18px 0 0;
+  margin: 16px 0 0;
 
-  color: rgba(255, 255, 255, 0.82);
+  color: #a1a1a6;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
+}
+
+/* The demo account details read as a quiet, set-apart block. */
+.brandSubhead + .brandSubhead {
+  margin-top: 32px;
+  padding: 16px 20px;
+
+  border: 1px solid rgba(237, 237, 237, 0.1);
+  border-radius: 12px;
+
+  background: rgba(237, 237, 237, 0.04);
+  color: #ededed;
+
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .featureList {
-  margin: 30px 0 0;
+  margin: 32px 0 0;
   padding: 0;
 
   list-style: none;
 
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .featureList li {
   position: relative;
-  padding-left: 32px;
+  padding-left: 28px;
 
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.95);
+  color: #ededed;
 }
 
+/* Hairline circle with a drawn check, so no glyph or emoji is involved. */
 .featureList li::before {
-  content: "✓";
+  content: "";
 
   position: absolute;
   left: 0;
-  top: 1px;
+  top: 2px;
 
-  width: 21px;
-  height: 21px;
+  width: 16px;
+  height: 16px;
 
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
+  border: 1px solid rgba(237, 237, 237, 0.24);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+}
 
-  font-size: 12px;
-  font-weight: 700;
+.featureList li::after {
+  content: "";
+
+  position: absolute;
+  left: 5.5px;
+  top: 5px;
+
+  width: 4px;
+  height: 7px;
+
+  border-right: 1.5px solid #ededed;
+  border-bottom: 1.5px solid #ededed;
+
+  transform: rotate(45deg);
 }
 
 .brandFooter {
   margin: 32px 0 0;
 
-  color: rgba(255, 255, 255, 0.65);
+  color: #a1a1a6;
   font-size: 13px;
+  line-height: 20px;
 }
 
 /* ----------------------------- */
@@ -138,52 +170,51 @@
 
   padding: 8vh 20px 40px;
 
-  background:
-    radial-gradient(circle at top right, rgba(91, 105, 245, 0.05), transparent 35%),
-    #f8faff;
+  background: #fafafa;
 }
 
 .card {
   width: 100%;
   max-width: 440px;
 
-  padding: 36px;
+  padding: 32px;
 
-  border: 1px solid #e6e9f2;
-  border-radius: 20px;
+  border: 1px solid rgba(23, 23, 23, 0.08);
+  border-radius: 16px;
   background: #ffffff;
 
   box-shadow:
-    0 2px 6px rgba(24, 34, 68, 0.03),
-    0 18px 48px rgba(24, 34, 68, 0.07);
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
 .mobileLogo {
   display: none;
 
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .mobileMark {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border-radius: 10px;
+  border-radius: 8px;
   color: #ffffff;
-  background: linear-gradient(135deg, #5364f7, #4b5bea);
+  background: #171717;
 }
 
 .mobileName {
-  color: #111936;
+  color: #171717;
   font-size: 16px;
-  font-weight: 650;
+  line-height: 24px;
+  font-weight: 500;
 }
 
 /* ----------------------------- */
@@ -197,44 +228,46 @@
 
   padding: 4px;
 
-  border-radius: 12px;
-  background: #f4f6fb;
+  border-radius: 10px;
+  background: #f4f4f5;
 }
 
 .tab {
-  height: 38px;
+  height: 36px;
 
   border: 0;
-  border-radius: 9px;
+  border-radius: 6px;
 
   background: transparent;
-  color: #6b7897;
+  color: #737373;
 
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 
   cursor: pointer;
 
   transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tab:hover {
-  color: #3d4969;
+  color: #171717;
 }
 
 .tabActive {
   background: #ffffff;
-  color: #111936;
+  color: #171717;
 
-  box-shadow: 0 1px 3px rgba(24, 34, 68, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(23, 23, 23, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 .tab:focus-visible {
-  outline: 2px solid #4f5ff5;
+  outline: 2px solid #2f5bea;
   outline-offset: 2px;
 }
 
@@ -243,21 +276,21 @@
 /* ----------------------------- */
 
 .title {
-  margin: 26px 0 0;
+  margin: 24px 0 0;
 
-  color: #111936;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.6px;
+  color: #171717;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 .subtitle {
   margin: 8px 0 0;
 
-  color: #7885a5;
+  color: #737373;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 20px;
 }
 
 /* ----------------------------- */
@@ -266,57 +299,57 @@
 
 .googleButton {
   width: 100%;
-  height: 48px;
+  height: 44px;
 
   margin-top: 24px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
 
-  border: 1px solid #e1e5ef;
-  border-radius: 12px;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  border-radius: 10px;
 
   background: #ffffff;
-  color: #17203d;
+  color: #171717;
 
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 
   cursor: pointer;
 
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .googleButton:hover:not(:disabled) {
-  border-color: #cfd5e5;
-  background: #f8f9fd;
+  border-color: rgba(23, 23, 23, 0.28);
+  background: #f4f4f5;
 }
 
 .googleButton:focus-visible {
-  outline: 2px solid #4f5ff5;
+  outline: 2px solid #2f5bea;
   outline-offset: 2px;
 }
 
 .googleButton:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
 .divider {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 
-  margin: 22px 0;
+  margin: 24px 0;
 
-  color: #9aa4bc;
+  color: #737373;
   font-size: 12px;
+  line-height: 16px;
 }
 
 .divider::before,
@@ -326,7 +359,7 @@
   flex: 1;
   height: 1px;
 
-  background: #e6e9f2;
+  background: rgba(23, 23, 23, 0.08);
 }
 
 /* ----------------------------- */
@@ -340,26 +373,27 @@
 
 .field {
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 .label {
-  color: #2d3857;
+  color: #171717;
   font-size: 13px;
-  font-weight: 600;
+  line-height: 20px;
+  font-weight: 500;
 }
 
 .input {
   width: 100%;
-  height: 46px;
+  height: 44px;
 
   padding: 0 14px;
 
-  border: 1px solid #e1e5ef;
-  border-radius: 12px;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  border-radius: 10px;
 
   background: #ffffff;
-  color: #17203d;
+  color: #171717;
 
   font: inherit;
   font-size: 14px;
@@ -367,21 +401,25 @@
   outline: none;
 
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .input::placeholder {
-  color: #9aa4bc;
+  color: #737373;
+}
+
+.input:hover:not(:disabled):not(:focus) {
+  border-color: rgba(23, 23, 23, 0.28);
 }
 
 .input:focus {
-  border-color: #aeb7ff;
-  box-shadow: 0 0 0 4px rgba(79, 95, 245, 0.09);
+  border-color: #2f5bea;
+  box-shadow: 0 0 0 1px #2f5bea;
 }
 
 .input:disabled {
-  background: #f4f6fb;
+  background: #f4f4f5;
   cursor: not-allowed;
 }
 
@@ -399,28 +437,30 @@
   right: 8px;
   transform: translateY(-50%);
 
-  height: 30px;
+  height: 28px;
   padding: 0 10px;
 
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
 
   background: transparent;
-  color: #5364f7;
+  color: #2f5bea;
 
   font: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 
   cursor: pointer;
+
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .toggle:hover {
-  background: #eef0ff;
+  background: #f4f4f5;
 }
 
 .toggle:focus-visible {
-  outline: 2px solid #4f5ff5;
+  outline: 2px solid #2f5bea;
   outline-offset: 1px;
 }
 
@@ -435,7 +475,7 @@
   list-style: none;
 
   display: grid;
-  gap: 5px;
+  gap: 4px;
 }
 
 .rule {
@@ -443,14 +483,15 @@
   align-items: center;
   gap: 8px;
 
-  color: #7885a5;
+  color: #737373;
   font-size: 12px;
+  line-height: 16px;
 
-  transition: color 0.2s ease;
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ruleMet {
-  color: #059669;
+  color: #15803d;
 }
 
 .ruleIcon {
@@ -460,7 +501,7 @@
   justify-content: center;
 
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* ----------------------------- */
@@ -469,61 +510,55 @@
 
 .error {
   margin: 0;
-  padding: 11px 14px;
+  padding: 12px 14px;
 
-  border: 1px solid #fbd5d8;
+  border: 1px solid rgba(220, 38, 38, 0.2);
   border-radius: 10px;
 
-  background: #fff1f2;
-  color: #c0293a;
+  background: #fef2f2;
+  color: #b91c1c;
 
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 20px;
 }
 
 .submitButton {
-  height: 48px;
+  height: 44px;
 
   margin-top: 4px;
 
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
 
-  background: linear-gradient(135deg, #5364f7, #4b5bea);
+  background: #171717;
   color: #ffffff;
 
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 
   cursor: pointer;
 
-  box-shadow: 0 7px 18px rgba(79, 95, 245, 0.22);
-
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .submitButton:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.03);
-
-  box-shadow: 0 10px 24px rgba(79, 95, 245, 0.28);
+  background: #2e2e2e;
 }
 
 .submitButton:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .submitButton:focus-visible {
-  outline: 2px solid #4f5ff5;
-  outline-offset: 3px;
+  outline: 2px solid #2f5bea;
+  outline-offset: 2px;
 }
 
 .submitButton:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
@@ -532,11 +567,12 @@
 /* ----------------------------- */
 
 .switchText {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
 
   text-align: center;
-  color: #7885a5;
+  color: #737373;
   font-size: 13px;
+  line-height: 20px;
 }
 
 .switchLink {
@@ -545,10 +581,10 @@
   border: 0;
   background: transparent;
 
-  color: #4f5ff5;
+  color: #2f5bea;
 
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
 
   cursor: pointer;
 }
@@ -558,7 +594,7 @@
 }
 
 .switchLink:focus-visible {
-  outline: 2px solid #4f5ff5;
+  outline: 2px solid #2f5bea;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -583,11 +619,17 @@
 
 @media (max-width: 480px) {
   .formPanel {
-    padding: 20px 14px;
+    padding: 20px 16px;
   }
 
   .card {
-    padding: 26px 20px;
+    padding: 24px 20px;
     border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
   }
 }
