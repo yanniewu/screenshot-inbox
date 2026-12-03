@@ -185,7 +185,7 @@ export default function AuthScreen() {
             <p className={styles.brandSubhead}>
               Check out this demo account:
               <br />Username: exampleuser@gmail.com
-              <br />Password: Examplepassword
+              <br />Password: Password123.
             </p>
           </div>
           
