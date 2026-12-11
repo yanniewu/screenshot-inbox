@@ -176,11 +176,11 @@ export default function AuthScreen() {
 
           <div className={styles.brandCopy}>
             <h2 className={styles.brandHeadline}>
-              Every screenshot, organized and searchable.
+              Search through your screenshots in seconds.
             </h2>
-            <p className={styles.brandSubhead}>
-              Save the things you want to remember. Find them again in seconds.
-            </p>
+            {/* <p className={styles.brandSubhead}>
+              Find your screenshots in seconds.
+            </p> */}
 
             <p className={styles.brandSubhead}>
               Check out this demo account:
