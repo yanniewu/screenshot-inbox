@@ -184,8 +184,7 @@ export default function Home() {
     "travel",
     "activity",
     "event",
-    "article",
-    "entertainment",
+    "media",
     "other",
   ];
 
