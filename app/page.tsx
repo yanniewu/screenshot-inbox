@@ -181,7 +181,6 @@ export default function Home() {
     "all",
     "food",
     "shopping",
-    "travel",
     "activity",
     "event",
     "media",

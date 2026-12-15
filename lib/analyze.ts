@@ -97,12 +97,12 @@ export async function analyzeScreenshot(
             First, in contentSummary, describe in one or two sentences what the screenshot shows: the app or website it came from, if recognizable, and the main subject.
 
             CATEGORY is what the screenshot is about. Choose exactly one:
-            - food: restaurants, cafes, bars, recipes, dishes, menus
+            - food: restaurants, cafes, bars, recipes, dishes, menus. only when the person would eat, cook, or visit it; documentaries and articles about food or restaurants are media
             - shopping: anything to buy or consider buying: products, gear, gadgets, and clothing, whether it is a review or recommendation, a store or marketplace listing with a price, a cart, an order, a sale, or a coupon
             - travel: destinations, hotels, flights, itineraries, trip planning, sightseeing spots
             - activity: something to do on your own schedule: hikes, workouts, classes, hobbies, DIY projects, a skill to learn, local things to do
             - event: something that happens at a specific date and time: concerts, shows, festivals, meetups, ticketed events
-            - media: movies, TV, music, games, videos, podcasts, memes, also text meant to be read such as news, blog posts, essays, threads, documentation
+            - media: movies, TV, music, games, videos, documentaries, podcasts, memes, also text meant to be read such as news, blog posts, essays, articles, threads, documentation
             - other: anything that fits none of the above (conversations, settings, receipts, personal information)
 
             INTENT is what the person most likely wants to do next. Choose exactly one:
