@@ -10,8 +10,7 @@ const VALID_CATEGORIES = [
   "travel",
   "activity",
   "event",
-  "article",
-  "entertainment",
+  "media",
   "other",
 ] as const;
 
@@ -101,10 +100,9 @@ export async function analyzeScreenshot(
             - food: restaurants, cafes, bars, recipes, dishes, menus
             - shopping: anything to buy or consider buying: products, gear, gadgets, and clothing, whether it is a review or recommendation, a store or marketplace listing with a price, a cart, an order, a sale, or a coupon
             - travel: destinations, hotels, flights, itineraries, trip planning, sightseeing spots
-            - activity: something to do on your own schedule: hikes, workouts, classes, hobbies, DIY projects, local things to do
+            - activity: something to do on your own schedule: hikes, workouts, classes, hobbies, DIY projects, a skill to learn, local things to do
             - event: something that happens at a specific date and time: concerts, shows, festivals, meetups, ticketed events
-            - article: text meant to be read: news, blog posts, essays, threads, documentation
-            - entertainment: movies, TV, music, games, videos, podcasts, memes
+            - media: movies, TV, music, games, videos, podcasts, memes, also text meant to be read such as news, blog posts, essays, threads, documentation
             - other: anything that fits none of the above (conversations, settings, receipts, personal information)
 
             INTENT is what the person most likely wants to do next. Choose exactly one:
