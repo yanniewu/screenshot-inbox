@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { upload } from "@vercel/blob/client";
 import NextImage from "next/image";
 import { authClient } from "@/lib/auth-client";
@@ -18,6 +18,62 @@ type Screenshot = {
   similarity?: number | null;
   processingStatus: string;
 };
+
+type ScreenshotPage = {
+  items: Screenshot[];
+  nextCursor: string | null;
+  total?: number;
+  inProgress?: number;
+};
+
+type SearchPage = {
+  items: Screenshot[];
+  nextOffset: number | null;
+  total?: number;
+};
+
+const PAGE_SIZE = 60;
+const SEARCH_PAGE_SIZE = 30;
+const MAX_REFRESH = 200;
+
+async function fetchScreenshotPage(
+  category: string,
+  options: { limit?: number; cursor?: string } = {}
+): Promise<ScreenshotPage> {
+  const params = new URLSearchParams({
+    limit: String(options.limit ?? PAGE_SIZE),
+  });
+
+  if (category !== "all") params.set("category", category);
+  if (options.cursor) params.set("cursor", options.cursor);
+
+  const response = await fetch(`/api/screenshots?${params}`);
+
+  if (!response.ok) {
+    throw new Error("Failed to load screenshots");
+  }
+
+  return response.json();
+}
+
+async function fetchSearchPage(
+  query: string,
+  offset: number
+): Promise<SearchPage> {
+  const response = await fetch("/api/search", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ query, offset, limit: SEARCH_PAGE_SIZE }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Semantic search failed");
+  }
+
+  return response.json();
+}
 
 // Line icons: one set, 16px, 1.5 stroke, colored by their text role.
 function SearchIcon() {
@@ -73,7 +129,6 @@ function descriptionFor(screenshot: Screenshot) {
   return "AI analysis in progress…";
 }
 
-
 function isInProgress(screenshot: Screenshot) {
   return (
     screenshot.processingStatus === "pending" ||
@@ -83,10 +138,23 @@ function isInProgress(screenshot: Screenshot) {
 
 export default function Home() {
   const [screenshots, setScreenshots] = useState<Screenshot[]>([]);
+  const [total, setTotal] = useState<number | null>(null);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  // Screenshots still being analyzed anywhere in the account (not just the
+  // loaded ones). Drives polling.
+  const [serverInProgress, setServerInProgress] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreFailed, setLoadMoreFailed] = useState(false);
+
   const [uploading, setUploading] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
+
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeQuery, setActiveQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Screenshot[] | null>(null);
+  const [searchTotal, setSearchTotal] = useState<number | null>(null);
+  const [searchNextOffset, setSearchNextOffset] = useState<number | null>(null);
+
   const [processingIndex, setProcessingIndex] = useState(0);
   const [totalPhotos, setTotalPhotos] = useState(0);
   const [selectedScreenshot, setSelectedScreenshot] = useState<Screenshot | null>(null);
@@ -94,9 +162,17 @@ export default function Home() {
   const [deleteScreenshotId, setDeleteScreenshotId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
-    // IDs of the photos in the current upload batch. They're held back
+  // IDs of the photos in the current upload batch. They're held back
   // until the whole batch has finished uploading and analyzing.
   const [batchIds, setBatchIds] = useState<string[]>([]);
+
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const screenshotsRef = useRef<Screenshot[]>([]);
+  const loadingMoreRef = useRef(false);
+  // Bumped whenever the list view or search changes, so responses that
+  // arrive late for an old view are ignored.
+  const listVersionRef = useRef(0);
+  const searchVersionRef = useRef(0);
 
   const { data: session, isPending } = authClient.useSession();
   const userId = session?.user.id;
@@ -113,7 +189,12 @@ export default function Home() {
     "other",
   ];
 
-    // Photos from the current batch stay hidden until the whole batch is done.
+  const isSearching = searchResults !== null;
+  const canLoadMore = isSearching
+    ? searchNextOffset !== null
+    : nextCursor !== null;
+
+  // Photos from the current batch stay hidden until the whole batch is done.
   const batchRows = screenshots.filter((screenshot) =>
     batchIds.includes(screenshot.id)
   );
@@ -136,50 +217,146 @@ export default function Home() {
 
   // Screenshots still waiting on background analysis (drives polling).
   const inProgressCount = screenshots.filter(isInProgress).length;
-  const hasInProgress = inProgressCount > 0;
+  const hasInProgress = inProgressCount > 0 || serverInProgress > 0;
 
-  async function loadScreenshots() {
+  // Result count shown under the heading.
+  let resultCount: number;
+  let resultSuffix = "";
+
+  if (isSearching) {
+    if (selectedCategory === "all") {
+      resultCount = searchTotal ?? filteredScreenshots.length;
+    } else {
+      // The search endpoint doesn't filter by category, so only the
+      // loaded matches in this category can be counted.
+      resultCount = filteredScreenshots.length;
+      if (canLoadMore) resultSuffix = "+";
+    }
+  } else {
+    resultCount = total ?? filteredScreenshots.length;
+  }
+
+  useEffect(() => {
+    screenshotsRef.current = screenshots;
+  }, [screenshots]);
+
+  function applyFirstPage(page: ScreenshotPage) {
+    setScreenshots(page.items);
+    setNextCursor(page.nextCursor);
+    if (typeof page.total === "number") setTotal(page.total);
+    if (typeof page.inProgress === "number") setServerInProgress(page.inProgress);
+  }
+
+  function clearSearch() {
+    setSearchResults(null);
+    setSearchTotal(null);
+    setSearchNextOffset(null);
+    setActiveQuery("");
+  }
+
+  // Re-fetch as many screenshots as are currently loaded (up to 200), so a
+  // refresh never throws away pages the user has already scrolled through.
+  async function refreshScreenshots() {
+    const version = listVersionRef.current;
+
     try {
-      const response = await fetch("/api/screenshots");
+      const count = Math.min(
+        Math.max(screenshotsRef.current.length, PAGE_SIZE),
+        MAX_REFRESH
+      );
+      const page = await fetchScreenshotPage(selectedCategory, {
+        limit: count,
+      });
 
-      if (!response.ok) {
-        throw new Error("Failed to load screenshots");
-      }
-
-      const data = await response.json();
-
-      setScreenshots(data);
+      if (version !== listVersionRef.current) return;
+      applyFirstPage(page);
     } catch (error) {
       console.error(error);
     }
   }
 
+  async function loadMore() {
+    if (loadingMoreRef.current) return;
 
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
+    setLoadMoreFailed(false);
+
+    try {
+      if (searchResults !== null) {
+        if (searchNextOffset === null) return;
+
+        const version = searchVersionRef.current;
+        const page = await fetchSearchPage(activeQuery, searchNextOffset);
+
+        if (version !== searchVersionRef.current) return;
+
+        setSearchResults((current) => {
+          const seen = new Set((current ?? []).map((s) => s.id));
+          return [
+            ...(current ?? []),
+            ...page.items.filter((s) => !seen.has(s.id)),
+          ];
+        });
+        setSearchNextOffset(page.nextOffset);
+      } else {
+        if (!nextCursor) return;
+
+        const version = listVersionRef.current;
+        const page = await fetchScreenshotPage(selectedCategory, {
+          cursor: nextCursor,
+        });
+
+        if (version !== listVersionRef.current) return;
+
+        setScreenshots((current) => {
+          const seen = new Set(current.map((s) => s.id));
+          return [...current, ...page.items.filter((s) => !seen.has(s.id))];
+        });
+        setNextCursor(page.nextCursor);
+      }
+    } catch (error) {
+      console.error(error);
+      setLoadMoreFailed(true);
+    } finally {
+      loadingMoreRef.current = false;
+      setLoadingMore(false);
+    }
+  }
+
+  // Initial load, and reload whenever the category changes.
   useEffect(() => {
     if (isPending) return;
+
     if (!userId) {
+      listVersionRef.current += 1;
       setScreenshots([]);
+      setTotal(null);
+      setNextCursor(null);
+      setServerInProgress(0);
       setIsLoading(false);
       return;
     }
 
-    let cancelled = false;
+    listVersionRef.current += 1;
+    const version = listVersionRef.current;
+
+    setIsLoading(true);
+    setScreenshots([]);
+    setNextCursor(null);
+    setLoadMoreFailed(false);
+
     (async () => {
       try {
-        const response = await fetch("/api/screenshots");
-        if (!response.ok) throw new Error("Failed to load screenshots");
-        const data = await response.json();
-        if (!cancelled) setScreenshots(data);
+        const page = await fetchScreenshotPage(selectedCategory);
+        if (version === listVersionRef.current) applyFirstPage(page);
       } catch (error) {
-        if (!cancelled) console.error(error);
+        console.error(error);
       } finally {
-        if (!cancelled) setIsLoading(false);
+        if (version === listVersionRef.current) setIsLoading(false);
       }
     })();
-
-    return () => { cancelled = true; };
-  }, [userId, isPending]);
-
+  }, [userId, isPending, selectedCategory]);
 
   // Analysis runs in the background, so poll while anything is in progress.
   // Stops on its own once everything is complete or failed, and gives up
@@ -188,7 +365,6 @@ export default function Home() {
     if (!userId || !hasInProgress) return;
 
     const startedAt = Date.now();
-    let cancelled = false;
 
     const timer = setInterval(async () => {
       if (Date.now() - startedAt > 10 * 60 * 1000) {
@@ -196,22 +372,32 @@ export default function Home() {
         return;
       }
 
-      try {
-        const response = await fetch("/api/screenshots");
-        if (!response.ok) return;
-        const data = await response.json();
-        if (!cancelled) setScreenshots(data);
-      } catch (error) {
-        console.error(error);
-      }
+      await refreshScreenshots();
     }, 4000);
 
-    return () => {
-      cancelled = true;
-      clearInterval(timer);
-    };
-  }, [userId, hasInProgress]);
+    return () => clearInterval(timer);
+  }, [userId, hasInProgress, selectedCategory]);
 
+  // Infinite scroll: load the next page when the sentinel nears the
+  // viewport. Re-observing after every render also covers the case where a
+  // freshly loaded page still doesn't fill the screen.
+  useEffect(() => {
+    const node = sentinelRef.current;
+
+    if (!node || !canLoadMore || loadMoreFailed || loadingMore || isLoading) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) loadMore();
+      },
+      { rootMargin: "800px 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  });
 
   async function handleFileChange(
     event: React.ChangeEvent<HTMLInputElement>
@@ -275,7 +461,8 @@ export default function Home() {
 
             throw new Error(reason);
           }
-                    const saved = await registerResponse.json();
+
+          const saved = await registerResponse.json();
 
           if (typeof saved?.id === "string") {
             setBatchIds((current) => [...current, saved.id]);
@@ -298,10 +485,9 @@ export default function Home() {
 
       // Refresh the inbox after the entire batch. Polling takes over from
       // here while the background analysis finishes.
-      await loadScreenshots();
+      await refreshScreenshots();
     }
   }
-
 
   async function handleDelete() {
     if (!deleteScreenshotId) return;
@@ -321,11 +507,30 @@ export default function Home() {
         throw new Error("Failed to delete screenshot.");
       }
 
+      const wasInSearch = searchResults?.some(
+        (screenshot) => screenshot.id === deleteScreenshotId
+      );
+
       setScreenshots((current) =>
         current.filter(
           (screenshot) => screenshot.id !== deleteScreenshotId
         )
       );
+      setSearchResults((current) =>
+        current
+          ? current.filter(
+              (screenshot) => screenshot.id !== deleteScreenshotId
+            )
+          : current
+      );
+      setTotal((current) =>
+        current === null ? current : Math.max(current - 1, 0)
+      );
+      if (wasInSearch) {
+        setSearchTotal((current) =>
+          current === null ? current : Math.max(current - 1, 0)
+        );
+      }
 
       // Close the popup after a successful deletion.
       setDeleteScreenshotId(null);
@@ -336,32 +541,27 @@ export default function Home() {
     }
   }
 
-
-
   async function handleSemanticSearch() {
     const query = searchQuery.trim();
 
+    searchVersionRef.current += 1;
+    const version = searchVersionRef.current;
+
     if (!query) {
-      setSearchResults(null);
+      clearSearch();
       return;
     }
 
     try {
-      const response = await fetch("/api/search", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ query }),
-      });
+      const page = await fetchSearchPage(query, 0);
 
-      if (!response.ok) {
-        throw new Error("Semantic search failed");
-      }
+      if (version !== searchVersionRef.current) return;
 
-      const results = await response.json();
-
-      setSearchResults(results);
+      setSearchResults(page.items);
+      setSearchTotal(page.total ?? page.items.length);
+      setSearchNextOffset(page.nextOffset);
+      setActiveQuery(query);
+      setLoadMoreFailed(false);
     } catch (error) {
       console.error(error);
       alert("Could not search screenshots.");
@@ -396,7 +596,7 @@ export default function Home() {
               onSignOut={async () => {
                 await authClient.signOut();
                 setScreenshots([]);
-                setSearchResults(null);
+                clearSearch();
                 setSearchQuery("");
                 setSelectedCategory("all");
               }}
@@ -414,7 +614,8 @@ export default function Home() {
                   setSearchQuery(event.target.value);
 
                   if (!event.target.value.trim()) {
-                    setSearchResults(null);
+                    searchVersionRef.current += 1;
+                    clearSearch();
                   }
                 }}
                 onKeyDown={(event) => {
@@ -453,7 +654,7 @@ export default function Home() {
           <p className="results-amount">
             {isLoading
               ? "Loading…"
-              : `${filteredScreenshots.length} ${filteredScreenshots.length === 1 ? "result" : "results"}`}
+              : `${resultCount}${resultSuffix} ${resultCount === 1 && !resultSuffix ? "result" : "results"}`}
           </p>
         </section>
 
@@ -483,7 +684,7 @@ export default function Home() {
 
           {isLoading ? (
             <div className="empty-state">Loading your screenshots…</div>
-          ) : filteredScreenshots.length === 0 ? (
+          ) : filteredScreenshots.length === 0 && !canLoadMore ? (
             <div className="empty-state">
               {searchQuery || selectedCategory !== "all"
                 ? "No screenshots match your search."
@@ -562,8 +763,6 @@ export default function Home() {
                         Delete
                       </button>
 
-
-
                     </div>
 
                   </div>
@@ -574,11 +773,31 @@ export default function Home() {
             </div>
           )}
 
+          {/* Infinite scroll sentinel */}
+          {!isLoading && canLoadMore && (
+            <div
+              ref={sentinelRef}
+              style={{ minHeight: 48, padding: "16px 0", textAlign: "center" }}
+            >
+              {loadMoreFailed ? (
+                <button
+                  type="button"
+                  className="category-button"
+                  onClick={loadMore}
+                >
+                  Couldn&apos;t load more. Retry
+                </button>
+              ) : loadingMore ? (
+                "Loading more…"
+              ) : null}
+            </div>
+          )}
+
         </section>
 
       </div>
 
-            {/* Upload status */}
+      {/* Upload status */}
       {uploading ? (
         <div className="upload-status">
           Uploading {processingIndex} of {totalPhotos} screenshots…
@@ -684,7 +903,6 @@ export default function Home() {
       )}
 
 
-
       {/* Screenshot preview */}
       {selectedScreenshot && (
         <div
@@ -754,7 +972,6 @@ export default function Home() {
           </div>
         </div>
       )}
-
 
     </main>
   );

@@ -23,7 +23,7 @@ export async function POST(request: Request) {
         
         const filename = pathname.split("/").pop() ?? "";
 
-        if (!/\.(png|jpe?g|webp|gif)$/i.test(filename)) {
+        if (!/\.(png|jpe?g|webp)$/i.test(filename)) {
           throw new Error("Only supported image files are allowed.");
         }
 

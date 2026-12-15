@@ -5,33 +5,103 @@ import { getUser, unauthorized } from "@/lib/session";
 
 export const runtime = "nodejs";
 
+const DEFAULT_LIMIT = 60;
+const MAX_LIMIT = 200;
+const IN_PROGRESS = ["pending", "processing"];
+
+// Cursor = "<createdAt ISO>_<id>". Keyset pagination keeps working even if
+// the row the cursor points at gets deleted between page loads.
+function encodeCursor(createdAt: Date, id: string) {
+  return `${createdAt.toISOString()}_${id}`;
+}
+
+function decodeCursor(cursor: string) {
+  const index = cursor.indexOf("_");
+  if (index === -1) return null;
+
+  const createdAt = new Date(cursor.slice(0, index));
+  const id = cursor.slice(index + 1);
+
+  if (Number.isNaN(createdAt.getTime()) || !id) return null;
+  return { createdAt, id };
+}
+
 export async function GET(request: Request) {
   try {
     const user = await getUser(request);
     if (!user) return unauthorized();
 
     const { searchParams } = new URL(request.url);
-    const limit = Math.min(Number(searchParams.get("limit")) || 60, 200);
+    const limit = Math.min(
+      Math.max(Number(searchParams.get("limit")) || DEFAULT_LIMIT, 1),
+      MAX_LIMIT
+    );
     const cursor = searchParams.get("cursor");
+    const category = searchParams.get("category");
 
-    const screenshots = await prisma.screenshot.findMany({
-      where: { userId: user.id },
-      take: limit,
-      ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      select: {
-        id: true,
-        imageUrl: true,
-        createdAt: true,
-        category: true,
-        intent: true,
-        title: true,
-        description: true,
-        processingStatus: true,
-      },
-    });
+    const keyset = cursor ? decodeCursor(cursor) : null;
+    if (cursor && !keyset) {
+      return NextResponse.json({ error: "Invalid cursor." }, { status: 400 });
+    }
 
-    return NextResponse.json(screenshots);
+    const baseWhere = {
+      userId: user.id,
+      ...(category && category !== "all" ? { category } : {}),
+    };
+
+    const [rows, total, inProgress] = await Promise.all([
+      prisma.screenshot.findMany({
+        where: {
+          ...baseWhere,
+          ...(keyset
+            ? {
+                OR: [
+                  { createdAt: { lt: keyset.createdAt } },
+                  { createdAt: keyset.createdAt, id: { lt: keyset.id } },
+                ],
+              }
+            : {}),
+        },
+        // Fetch one extra row to learn whether another page exists.
+        take: limit + 1,
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        select: {
+          id: true,
+          imageUrl: true,
+          createdAt: true,
+          category: true,
+          intent: true,
+          title: true,
+          description: true,
+          processingStatus: true,
+        },
+      }),
+      // Totals are only computed for the first page (no cursor).
+      cursor
+        ? Promise.resolve(undefined)
+        : prisma.screenshot.count({
+            where: {
+              ...baseWhere,
+              processingStatus: { notIn: IN_PROGRESS },
+            },
+          }),
+      cursor
+        ? Promise.resolve(undefined)
+        : prisma.screenshot.count({
+            where: {
+              userId: user.id,
+              processingStatus: { in: IN_PROGRESS },
+            },
+          }),
+    ]);
+
+    const hasMore = rows.length > limit;
+    const items = hasMore ? rows.slice(0, limit) : rows;
+    const last = items[items.length - 1];
+    const nextCursor =
+      hasMore && last ? encodeCursor(last.createdAt, last.id) : null;
+
+    return NextResponse.json({ items, nextCursor, total, inProgress });
   } catch (error) {
     console.error("Fetching screenshots failed:", error);
 

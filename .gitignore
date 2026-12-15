@@ -51,3 +51,6 @@ public/uploads/
 .cursor/
 .devin/
 .windsurf/
+
+eval/gallery.html
+eval/screenshot-ids.json

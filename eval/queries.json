@@ -1,0 +1,254 @@
+[
+  {
+    "id": "q01",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q02",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q03",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q04",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q05",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q06",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q07",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q08",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q09",
+    "query": "",
+    "type": "vague",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q10",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q11",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q12",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q13",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q14",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q15",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q16",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q17",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q18",
+    "query": "",
+    "type": "specific-text",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q19",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q20",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q21",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q22",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q23",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q24",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q25",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q26",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q27",
+    "query": "",
+    "type": "category",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q28",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q29",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q30",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q31",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q32",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q33",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "dev"
+  },
+  {
+    "id": "q34",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q35",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "test"
+  },
+  {
+    "id": "q36",
+    "query": "",
+    "type": "visual",
+    "relevant": [""],
+    "split": "test"
+  }
+]
