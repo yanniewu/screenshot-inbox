@@ -18,14 +18,14 @@ Decide them separately. Intent follows the likely next action, not the category.
 | **travel** | Destinations, hotels, flights, itineraries, trip planning, sightseeing spots | A single restaurant inside a trip plan (food) |
 | **activity** | Things to do on your own schedule: hikes, workouts, classes, hobbies, DIY projects, skills to learn, local things to do | Anything with a fixed date, time, or ticket (event) |
 | **event** | Happens at a specific date and time: concerts, shows, festivals, meetups, ticketed events | Open-ended things you can do any day (activity) |
-| **media** | Movies, TV, music, games, videos, podcasts, memes, and text meant to be read: news, blog posts, essays, threads, documentation | Product reviews (shopping) |
-| **other** | Conversations, settings, receipts, personal information, anything that fits nothing above | Use only as a last resort |
+| **media** | Movies, TV, music, games, videos, podcasts, memes, music and text meant to be read: news, blog posts, essays, threads, documentation | Product reviews (shopping) |
+| **other** | Conversations, notes, settings, receipts, personal information, anything that fits nothing above | Use only as a last resort |
 
 ## Intents
 
 | Intent | Meaning | Typical pairing |
 |---|---|---|
-| **visit** | Go to a place | food (restaurants), travel |
+| **visit** | Go to a place | travel, a place like a museum or something to look at. |
 | **buy** | Purchase something | shopping |
 | **try** | Sample or experience: cook or eat a dish, test a product or app, listen to music, play a game | food (recipes), shopping (apps), media (music, games) |
 | **do** | Take part in an activity, event, or task | activity, event |
