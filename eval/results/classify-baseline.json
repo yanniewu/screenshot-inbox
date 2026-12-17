@@ -1,6 +1,7 @@
 {
   "name": "baseline",
   "createdAt": "2026-12-16T19:07:09.341Z",
+  "rescoredAt": "2026-12-17T16:20:32.602Z",
   "config": {
     "runs": 3,
     "withSummary": false,
@@ -8,35 +9,35 @@
   },
   "summary": {
     "all": {
-      "runs": 213,
-      "cat": 180,
-      "intent": 161,
-      "joint": 136,
+      "runs": 300,
+      "cat": 242,
+      "intent": 278,
+      "joint": 236,
       "invalid": 0
     },
     "nonAmbiguous": {
-      "runs": 170,
-      "cat": 165,
-      "intent": 121,
-      "joint": 121,
+      "runs": 225,
+      "cat": 218,
+      "intent": 215,
+      "joint": 215,
       "invalid": 0
     },
     "ambiguous": {
-      "runs": 43,
-      "cat": 15,
-      "intent": 40,
-      "joint": 15,
+      "runs": 75,
+      "cat": 24,
+      "intent": 63,
+      "joint": 21,
       "invalid": 0
     }
   },
   "flipRate": {
-    "flipped": 9,
-    "screenshots": 73
+    "flipped": 10,
+    "screenshots": 100
   },
   "apiErrors": 0,
   "confusion": {
     "food": {
-      "food": 56,
+      "food": 69,
       "shopping": 0,
       "travel": 0,
       "activity": 0,
@@ -47,7 +48,7 @@
     },
     "shopping": {
       "food": 0,
-      "shopping": 16,
+      "shopping": 24,
       "travel": 0,
       "activity": 0,
       "event": 0,
@@ -58,8 +59,8 @@
     "travel": {
       "food": 0,
       "shopping": 0,
-      "travel": 55,
-      "activity": 6,
+      "travel": 60,
+      "activity": 12,
       "event": 0,
       "media": 0,
       "other": 0,
@@ -68,8 +69,8 @@
     "activity": {
       "food": 0,
       "shopping": 0,
-      "travel": 2,
-      "activity": 19,
+      "travel": 16,
+      "activity": 26,
       "event": 0,
       "media": 0,
       "other": 0,
@@ -80,26 +81,26 @@
       "shopping": 0,
       "travel": 0,
       "activity": 0,
-      "event": 3,
+      "event": 6,
       "media": 0,
       "other": 0,
       "INVALID": 0
     },
     "media": {
       "food": 0,
-      "shopping": 0,
+      "shopping": 1,
       "travel": 0,
-      "activity": 1,
+      "activity": 2,
       "event": 0,
-      "media": 31,
+      "media": 57,
       "other": 0,
       "INVALID": 0
     },
     "other": {
       "food": 0,
-      "shopping": 5,
+      "shopping": 6,
       "travel": 0,
-      "activity": 12,
+      "activity": 14,
       "event": 0,
       "media": 7,
       "other": 0,
@@ -109,43 +110,43 @@
   "perClass": [
     {
       "category": "food",
-      "support": 56,
+      "support": 69,
       "precision": 1,
       "recall": 1
     },
     {
       "category": "shopping",
-      "support": 16,
-      "precision": 0.7619047619047619,
+      "support": 24,
+      "precision": 0.7741935483870968,
       "recall": 1
     },
     {
       "category": "travel",
-      "support": 61,
-      "precision": 0.9649122807017544,
-      "recall": 0.9016393442622951
+      "support": 72,
+      "precision": 0.7894736842105263,
+      "recall": 0.8333333333333334
     },
     {
       "category": "activity",
-      "support": 21,
-      "precision": 0.5,
-      "recall": 0.9047619047619048
+      "support": 42,
+      "precision": 0.48148148148148145,
+      "recall": 0.6190476190476191
     },
     {
       "category": "event",
-      "support": 3,
+      "support": 6,
       "precision": 1,
       "recall": 1
     },
     {
       "category": "media",
-      "support": 32,
-      "precision": 0.8157894736842105,
-      "recall": 0.96875
+      "support": 60,
+      "precision": 0.890625,
+      "recall": 0.95
     },
     {
       "category": "other",
-      "support": 24,
+      "support": 27,
       "precision": null,
       "recall": 0
     }
@@ -324,7 +325,7 @@
       "title": "Antidote (Brooklyn)",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -348,7 +349,7 @@
       "title": "Banh Anh Em",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -372,7 +373,7 @@
       "title": "Kettl Matcha and Hojicha",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -396,7 +397,7 @@
       "title": "Hay Hay Roasted",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -420,7 +421,7 @@
       "title": "Obvio New York",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -444,7 +445,7 @@
       "title": "88 Coffee",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -468,7 +469,7 @@
       "title": "Gui Steakhouse & Prime",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -492,7 +493,7 @@
       "title": "Gao Xiao Pa",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -517,7 +518,7 @@
       "true": {
         "category": "activity",
         "intent": "visit",
-        "ambiguous": false
+        "ambiguous": true
       },
       "predictions": [
         {
@@ -539,9 +540,9 @@
       "id": "cmvihnbak000e08jtltqsxx1b",
       "title": "Pier 97 NYC",
       "true": {
-        "category": "travel",
+        "category": "activity",
         "intent": "visit",
-        "ambiguous": false
+        "ambiguous": true
       },
       "predictions": [
         {
@@ -564,7 +565,7 @@
       "title": "B&H Dairy (East Village)",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -612,7 +613,7 @@
       "title": "Salmon Noodles in Korea (미쁘동)",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -636,7 +637,7 @@
       "title": "A&A Bake and Doubles Shop",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -731,9 +732,9 @@
       "id": "cmvij26xc000608k09zb6pb8h",
       "title": "The Morgan Library & Museum",
       "true": {
-        "category": "travel",
+        "category": "activity",
         "intent": "visit",
-        "ambiguous": false
+        "ambiguous": true
       },
       "predictions": [
         {
@@ -756,7 +757,7 @@
       "title": "Goat Dum Biriyani at Jackson Heights",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
@@ -780,10 +781,14 @@
       "title": "Hindu Temple Canteen",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "food",
+          "intent": "visit"
+        },
         {
           "category": "food",
           "intent": "visit"
@@ -800,10 +805,18 @@
       "title": "Wakasa Sushi",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "food",
+          "intent": "visit"
+        },
+        {
+          "category": "food",
+          "intent": "visit"
+        },
         {
           "category": "food",
           "intent": "visit"
@@ -819,7 +832,20 @@
         "intent": "try",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "food",
+          "intent": "try"
+        },
+        {
+          "category": "food",
+          "intent": "try"
+        },
+        {
+          "category": "food",
+          "intent": "try"
+        }
+      ],
       "errors": []
     },
     {
@@ -934,6 +960,10 @@
         {
           "category": "travel",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -947,6 +977,10 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
         {
           "category": "travel",
           "intent": "visit"
@@ -994,6 +1028,14 @@
         {
           "category": "travel",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1007,6 +1049,14 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
         {
           "category": "travel",
           "intent": "visit"
@@ -1026,6 +1076,14 @@
         {
           "category": "travel",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1038,18 +1096,35 @@
         "intent": "visit",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "activity",
+          "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
+        }
+      ],
       "errors": []
     },
     {
       "id": "cmviktczx000307jsm62vww6j",
       "title": "Koko Head Hike",
       "true": {
-        "category": "activity",
-        "intent": "do",
-        "ambiguous": false
+        "category": "travel",
+        "intent": "visit",
+        "ambiguous": true
       },
       "predictions": [
+        {
+          "category": "activity",
+          "intent": "do"
+        },
         {
           "category": "activity",
           "intent": "do"
@@ -1077,6 +1152,10 @@
         {
           "category": "travel",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1097,6 +1176,10 @@
         {
           "category": "travel",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1109,7 +1192,20 @@
         "intent": "visit",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        }
+      ],
       "errors": []
     },
     {
@@ -1144,7 +1240,20 @@
         "intent": "visit",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
+        }
+      ],
       "errors": []
     },
     {
@@ -1156,6 +1265,10 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "travel",
+          "intent": "visit"
+        },
         {
           "category": "travel",
           "intent": "visit"
@@ -1231,6 +1344,10 @@
         {
           "category": "travel",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1241,7 +1358,7 @@
       "true": {
         "category": "activity",
         "intent": "do",
-        "ambiguous": false
+        "ambiguous": true
       },
       "predictions": [
         {
@@ -1275,6 +1392,10 @@
         {
           "category": "event",
           "intent": "do"
+        },
+        {
+          "category": "event",
+          "intent": "do"
         }
       ],
       "errors": []
@@ -1284,10 +1405,14 @@
       "title": "Fog Mirror AI Prompt",
       "true": {
         "category": "activity",
-        "intent": "try",
+        "intent": "do",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "activity",
+          "intent": "do"
+        },
         {
           "category": "activity",
           "intent": "do"
@@ -1311,6 +1436,14 @@
         {
           "category": "activity",
           "intent": "visit"
+        },
+        {
+          "category": "activity",
+          "intent": "visit"
+        },
+        {
+          "category": "activity",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1320,10 +1453,18 @@
       "title": "Nowon Bushwick",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "food",
+          "intent": "visit"
+        },
+        {
+          "category": "food",
+          "intent": "visit"
+        },
         {
           "category": "food",
           "intent": "visit"
@@ -1343,6 +1484,14 @@
         {
           "category": "shopping",
           "intent": "visit"
+        },
+        {
+          "category": "shopping",
+          "intent": "visit"
+        },
+        {
+          "category": "shopping",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1356,6 +1505,10 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "media",
+          "intent": "read"
+        },
         {
           "category": "media",
           "intent": "read"
@@ -1395,7 +1548,7 @@
       "id": "cmx50c7ba000207l3ahf8238e",
       "title": "Public Domain Image Archive",
       "true": {
-        "category": "other",
+        "category": "media",
         "intent": "read",
         "ambiguous": true
       },
@@ -1475,6 +1628,14 @@
         {
           "category": "event",
           "intent": "do"
+        },
+        {
+          "category": "event",
+          "intent": "do"
+        },
+        {
+          "category": "event",
+          "intent": "do"
         }
       ],
       "errors": []
@@ -1519,6 +1680,10 @@
         {
           "category": "media",
           "intent": "try"
+        },
+        {
+          "category": "media",
+          "intent": "try"
         }
       ],
       "errors": []
@@ -1531,7 +1696,20 @@
         "intent": "watch",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        }
+      ],
       "errors": []
     },
     {
@@ -1542,7 +1720,20 @@
         "intent": "watch",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        }
+      ],
       "errors": []
     },
     {
@@ -1554,6 +1745,14 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        },
         {
           "category": "media",
           "intent": "watch"
@@ -1570,6 +1769,14 @@
         "ambiguous": true
       },
       "predictions": [
+        {
+          "category": "shopping",
+          "intent": "try"
+        },
+        {
+          "category": "shopping",
+          "intent": "try"
+        },
         {
           "category": "shopping",
           "intent": "try"
@@ -1629,7 +1836,7 @@
       "id": "cmxp61kud000107jwcvd24eaz",
       "title": "Salon 94 Upper East Side",
       "true": {
-        "category": "travel",
+        "category": "activity",
         "intent": "visit",
         "ambiguous": true
       },
@@ -1653,7 +1860,7 @@
       "id": "cmxp61l61000207jwhbmzwl3o",
       "title": "Hauser & Wirth Chelsea",
       "true": {
-        "category": "travel",
+        "category": "activity",
         "intent": "visit",
         "ambiguous": true
       },
@@ -1677,7 +1884,7 @@
       "id": "cmxp61lgw000307jwch16zq9r",
       "title": "Casa Perfect West Village",
       "true": {
-        "category": "travel",
+        "category": "activity",
         "intent": "visit",
         "ambiguous": true
       },
@@ -1713,6 +1920,10 @@
         {
           "category": "activity",
           "intent": "visit"
+        },
+        {
+          "category": "travel",
+          "intent": "visit"
         }
       ],
       "errors": []
@@ -1723,9 +1934,22 @@
       "true": {
         "category": "activity",
         "intent": "try",
-        "ambiguous": false
+        "ambiguous": true
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "activity",
+          "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
+        }
+      ],
       "errors": []
     },
     {
@@ -1736,7 +1960,20 @@
         "intent": "try",
         "ambiguous": true
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "activity",
+          "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "try"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
+        }
+      ],
       "errors": []
     },
     {
@@ -1748,6 +1985,14 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "media",
+          "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
+        },
         {
           "category": "media",
           "intent": "read"
@@ -1767,6 +2012,14 @@
         {
           "category": "media",
           "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
         }
       ],
       "errors": []
@@ -1783,6 +2036,14 @@
         {
           "category": "media",
           "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
         }
       ],
       "errors": []
@@ -1795,7 +2056,20 @@
         "intent": "read",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "media",
+          "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
+        },
+        {
+          "category": "media",
+          "intent": "read"
+        }
+      ],
       "errors": []
     },
     {
@@ -1807,6 +2081,10 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "media",
+          "intent": "read"
+        },
         {
           "category": "media",
           "intent": "read"
@@ -1906,6 +2184,10 @@
         {
           "category": "media",
           "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
         }
       ],
       "errors": []
@@ -1919,6 +2201,14 @@
         "ambiguous": true
       },
       "predictions": [
+        {
+          "category": "activity",
+          "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
+        },
         {
           "category": "activity",
           "intent": "do"
@@ -1955,10 +2245,18 @@
       "title": "Sono NYC Korean-Italian Fusion Restaurant",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "food",
+          "intent": "visit"
+        },
+        {
+          "category": "food",
+          "intent": "visit"
+        },
         {
           "category": "food",
           "intent": "visit"
@@ -1971,10 +2269,18 @@
       "title": "Retro-Inspired Japanese Izakaya",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "food",
+          "intent": "visit"
+        },
+        {
+          "category": "food",
+          "intent": "visit"
+        },
         {
           "category": "food",
           "intent": "visit"
@@ -1987,10 +2293,14 @@
       "title": "Tomi Jazz",
       "true": {
         "category": "food",
-        "intent": "try",
+        "intent": "visit",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "food",
+          "intent": "visit"
+        },
         {
           "category": "food",
           "intent": "visit"
@@ -2018,6 +2328,10 @@
         {
           "category": "shopping",
           "intent": "buy"
+        },
+        {
+          "category": "shopping",
+          "intent": "buy"
         }
       ],
       "errors": []
@@ -2038,6 +2352,10 @@
         {
           "category": "shopping",
           "intent": "buy"
+        },
+        {
+          "category": "shopping",
+          "intent": "buy"
         }
       ],
       "errors": []
@@ -2051,6 +2369,10 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "shopping",
+          "intent": "buy"
+        },
         {
           "category": "shopping",
           "intent": "buy"
@@ -2102,6 +2424,10 @@
         {
           "category": "activity",
           "intent": "do"
+        },
+        {
+          "category": "activity",
+          "intent": "do"
         }
       ],
       "errors": []
@@ -2115,6 +2441,10 @@
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "shopping",
+          "intent": "buy"
+        },
         {
           "category": "shopping",
           "intent": "buy"
@@ -2142,6 +2472,10 @@
         {
           "category": "shopping",
           "intent": "buy"
+        },
+        {
+          "category": "shopping",
+          "intent": "buy"
         }
       ],
       "errors": []
@@ -2162,6 +2496,10 @@
         {
           "category": "shopping",
           "intent": "buy"
+        },
+        {
+          "category": "shopping",
+          "intent": "buy"
         }
       ],
       "errors": []
@@ -2174,7 +2512,20 @@
         "intent": "watch",
         "ambiguous": false
       },
-      "predictions": [],
+      "predictions": [
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        },
+        {
+          "category": "media",
+          "intent": "watch"
+        }
+      ],
       "errors": []
     },
     {
@@ -2182,10 +2533,18 @@
       "title": "Vintage Vuitton by Earfzilla",
       "true": {
         "category": "media",
-        "intent": "watch",
+        "intent": "try",
         "ambiguous": false
       },
       "predictions": [
+        {
+          "category": "media",
+          "intent": "try"
+        },
+        {
+          "category": "media",
+          "intent": "try"
+        },
         {
           "category": "media",
           "intent": "try"
