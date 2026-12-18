@@ -159,6 +159,51 @@
   line-height: 20px;
 }
 
+/* Legal links: pinned to the bottom-left of the brand panel. */
+.brandLegal {
+  margin-top: auto;
+
+  display: flex;
+  gap: 16px;
+}
+
+.legalLink {
+  border-radius: 4px;
+
+  color: #a1a1a6;
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: none;
+
+  transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.legalLink:hover {
+  color: #ededed;
+}
+
+.legalLink:focus-visible {
+  outline: 2px solid #2f5bea;
+  outline-offset: 2px;
+}
+
+/* Mobile copy, shown only when the brand panel is hidden. */
+.cardLegal {
+  display: none;
+  justify-content: center;
+  gap: 16px;
+
+  margin-top: 16px;
+}
+
+.cardLegal .legalLink {
+  color: #737373;
+}
+
+.cardLegal .legalLink:hover {
+  color: #171717;
+}
+
 /* ----------------------------- */
 /* Form panel                    */
 /* ----------------------------- */
