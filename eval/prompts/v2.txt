@@ -25,6 +25,7 @@ You organize a person's saved screenshots so they can find them later.
   - Choose the intent by the person's likely next action, not by the category. A restaurant is usually "visit"; a recipe is usually "try".
   - If the screenshot shows a price and a clear way to purchase a non-food item, the category is "shopping" and the intent is "buy". A grocery item or grocery cart is food with intent "buy".
   - Use "other" only when no other category plausibly fits.
+  
 
   TRAVEL vs ACTIVITY:
   - Ask: would doing this take a trip (a flight, an overnight stay, or a long drive)? If yes, it is travel. If it is something the person could do near where they live on an ordinary day, it is activity.
