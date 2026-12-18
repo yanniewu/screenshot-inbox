@@ -16,16 +16,16 @@ Decide them separately. Intent follows the likely next action, not the category.
 | **food** | Restaurants, cafes, bars, recipes, dishes, menus, grocery products to buy | Non-food products (shopping) |
 | **shopping** | Anything to buy or consider buying: products, gear, gadgets, clothing, apps or software to try. Includes reviews, listings with prices, carts, orders, sales, coupons | Restaurants or dishes (food) |
 | **travel** | Destinations, hotels, flights, itineraries, trip planning, sightseeing spots | A single restaurant inside a trip plan (food) |
-| **activity** | Things to do on your own schedule: hikes, workouts, classes, hobbies, DIY projects, skills to learn, local things to do | Anything with a fixed date, time, or ticket (event) |
+| **activity** | Things to do or practice on your own schedule: hikes, workouts, classes, hobbies, DIY projects, skills to learn, and interactive lessons, simulators, or tutorial videos that teach a skill | Anything with a fixed date, time, or ticket (event), tools or utilities you use to make something else (other) |
 | **event** | Happens at a specific date and time: concerts, shows, festivals, meetups, ticketed events | Open-ended things you can do any day (activity) |
 | **media** | Movies, TV, music, games, videos, podcasts, memes, music and text meant to be read: news, blog posts, essays, threads, documentation | Product reviews (shopping) |
-| **other** | Conversations, notes, settings, receipts, personal information, anything that fits nothing above | Use only as a last resort |
+| **other** | Tools and resources you bookmark to use later in your own work (design and creative tools, generators, component or effects libraries, software), plus conversations, settings, receipts, and personal information, and anything that doesn't fit the other categories | Use only as a last resort |
 
 ## Intents
 
 | Intent | Meaning | Typical pairing |
 |---|---|---|
-| **visit** | Go to a place | travel, a place like a museum or something to look at. |
+| **visit** | Go to a place | travel, a place like a museum, restaurant, or something to look at. |
 | **buy** | Purchase something | shopping |
 | **try** | Sample or experience: cook or eat a dish, test a product or app, listen to music, play a game | food (recipes), shopping (apps), media (music, games) |
 | **do** | Take part in an activity, event, or task | activity, event |
@@ -41,8 +41,9 @@ Decide them separately. Intent follows the likely next action, not the category.
 5. **Price plus a way to buy means shopping/buy.** A product review with no price is still *shopping*, with intent *buy* unless the person is clearly just reading it (then *read*).
 6. **Recipes and restaurants split by intent.** A recipe is *food/try*. A restaurant is *food/visit*.
 7. **Text to read is media/read.** News, essays, threads, and docs are *media/read*. Videos and films are *media/watch*. Music and games are *media/try*.
-8. **Skills and DIY are activity/do.** Tutorials for something you would physically do are *activity*, even if delivered as a video.
-9. **Other still needs an intent.** Pick the closest one. If none fits, use `do` and set `ambiguous: true`.
+8. **Tool vs activity: teaches or provides?** If the site teaches or guides you (lessons, steps, a simulator with goals), it is activity. If it gives you capability and leaves you to decide what to make (a generator, editor, effects playground, component library), it is other, with intent try. A reference page to read, such as documentation, is media/read.
+9. **Skills and DIY are activity/do.** Tutorials for something you would physically do are *activity*, even if delivered as a video.
+10. **Other still needs an intent.** Pick the closest one. If none fits, use `do` and set `ambiguous: true`.
 
 ## Ambiguous flag
 
