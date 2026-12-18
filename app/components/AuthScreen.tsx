@@ -4,6 +4,7 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 import { getPasswordError, passwordRules } from "@/lib/password";
 import styles from "./AuthScreen.module.css";
+import Link from "next/link";
 
 type Mode = "signin" | "signup";
 
@@ -178,9 +179,9 @@ export default function AuthScreen() {
             <h2 className={styles.brandHeadline}>
               Search through your screenshots in seconds.
             </h2>
-            {/* <p className={styles.brandSubhead}>
-              Find your screenshots in seconds.
-            </p> */}
+            {<p className={styles.brandSubhead}>
+              
+            </p> }
 
             <p className={styles.brandSubhead}>
               Check out this demo account:
@@ -188,6 +189,14 @@ export default function AuthScreen() {
               <br />Password: Password123.
             </p>
           </div>
+                <nav className={styles.brandLegal} aria-label="Legal">
+            <Link href="/privacy" className={styles.legalLink}>
+              Privacy
+            </Link>
+            <Link href="/terms" className={styles.legalLink}>
+               Terms
+            </Link>
+          </nav>
           
         </div>
       </aside>
@@ -366,6 +375,16 @@ export default function AuthScreen() {
               {isSignUp ? "Sign in" : "Create one"}
             </button>
           </p>
+
+                    <nav className={styles.cardLegal} aria-label="Legal">
+            <Link href="/privacy" className={styles.legalLink}>
+              Privacy
+            </Link>
+            <Link href="/terms" className={styles.legalLink}>
+              Terms
+            </Link>
+          </nav>
+          
         </div>
       </section>
     </main>
